@@ -14,6 +14,7 @@
 #   SOURCE_DIR           默认本仓库根目录（有 Dockerfile 时）
 #   IMAGE_NAME           默认 homeland/homeland
 #   IMAGE_TAG            默认读 compose 的 IMAGE_VERSION，否则 latest
+#   BUILD_NETWORK        docker build 的网络模式，默认 host（绕过容器内 DNS 故障）
 set -euo pipefail
 
 usage() {
@@ -169,7 +170,8 @@ if [[ "$MODE" == "build" ]]; then
   fi
   GIT_SHA="$(git -C "$SOURCE_DIR" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   log "构建镜像 $IMAGE_REF （git $GIT_SHA）"
-  run "docker build -t $(printf '%q' "$IMAGE_REF") $(printf '%q' "$SOURCE_DIR")"
+  # --network host：服务器上 Docker 默认网络的容器内 DNS 不通，bundle install 会解析不了 rubygems.org
+  run "docker build --network ${BUILD_NETWORK:-host} -t $(printf '%q' "$IMAGE_REF") $(printf '%q' "$SOURCE_DIR")"
 else
   log "拉取镜像（请确认仓库里已是 dreamland，而不是官方 Homeland）"
   run "$COMPOSE pull"
