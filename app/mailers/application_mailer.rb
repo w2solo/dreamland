@@ -8,8 +8,4 @@ class ApplicationMailer < ActionMailer::Base
 
   layout "mailer"
   helper :topics, :users
-
-  rescue_from Postmark::InactiveRecipientError do |exception|
-    # do nothing
-  end
 end

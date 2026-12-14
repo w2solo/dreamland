@@ -283,11 +283,6 @@ GEM
     pg (1.2.3)
     pghero (2.8.1)
       activerecord (>= 5)
-    postmark (1.21.3)
-      json
-    postmark-rails (0.21.0)
-      actionmailer (>= 3.0.0)
-      postmark (>= 1.21.3, < 2.0)
     public_suffix (4.0.6)
     puma (5.2.2)
       nio4r (~> 2.0)
@@ -497,8 +492,6 @@ DEPENDENCIES
   omniauth-wechat-oauth2
   pg
   pghero
-  postmark
-  postmark-rails
   puma
   puma_worker_killer
   qiniu

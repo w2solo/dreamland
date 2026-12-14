@@ -82,10 +82,6 @@ gem "sidekiq-cron"
 
 gem "social-share-button"
 
-# Mailer Service
-gem "postmark"
-gem "postmark-rails"
-
 gem "puma"
 
 # API cors

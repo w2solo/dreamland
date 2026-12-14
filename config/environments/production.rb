@@ -75,12 +75,17 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
   config.action_mailer.default_url_options = {host: Setting.domain, protocol: Setting.protocol}
 
-  config.action_mailer.delivery_method = Setting.mailer_provider.to_sym
-  if Setting.mailer_provider == "postmark"
-    config.action_mailer.postmark_settings = Setting.mailer_options.deep_symbolize_keys
-  else
-    config.action_mailer.smtp_settings = Setting.mailer_options.deep_symbolize_keys
-  end
+  # Send mail through Resend's SMTP relay: https://resend.com/docs/send-with-smtp
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address: "smtp.resend.com",
+    port: 587,
+    domain: Setting.domain,
+    user_name: "resend",
+    password: Setting.resend_api_key,
+    authentication: :plain,
+    enable_starttls_auto: true
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

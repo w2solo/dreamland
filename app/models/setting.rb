@@ -115,19 +115,9 @@ class Setting < RailsSettings::Base
   field :upload_aliyun_region, default: (ENV["upload_aliyun_region"] || ENV["upload_aliyun_area"]), readonly: true
   field :imageproxy_url
 
-  # = Mailer
-  field :mailer_provider, default: (ENV["mailer_provider"] || "smtp"), readonly: true
+  # = Mailer (Resend, https://resend.com)
   field :mailer_sender, default: (ENV["mailer_sender"] || "no-reply@localhost"), readonly: true
-  field :mailer_options, type: :hash, readonly: true, default: {
-    api_key: ENV["mailer_options_api_key"],
-    address: ENV["mailer_options_address"],
-    port: ENV["mailer_options_port"],
-    domain: ENV["mailer_options_domain"],
-    user_name: ENV["mailer_options_user_name"],
-    password: ENV["mailer_options_password"],
-    authentication: (ENV["mailer_options_authentication"] || "login"),
-    enable_starttls_auto: ENV["mailer_options_enable_starttls_auto"]
-  }
+  field :resend_api_key, default: ENV["resend_api_key"], readonly: true
 
   # = SSO
   field :sso, type: :hash, readonly: true, default: {
