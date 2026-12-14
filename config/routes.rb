@@ -22,7 +22,8 @@ Rails.application.routes.draw do
   get "weekly", to: "weeklies#show", as: :weekly
   get "weekly.rss", to: "weeklies#show", defaults: {format: :rss}
   get "weekly/:id", to: "weeklies#show", as: :weekly_issue, constraints: {id: /\d{4}-w\d{1,2}/i}
-  get "setting/weekly_digest/unsubscribe", to: "settings#unsubscribe_weekly_digest", as: :unsubscribe_weekly_digest
+  # 周报邮件已下线，旧邮件里的退订链接直接回首页
+  get "setting/weekly_digest/unsubscribe", to: redirect("/")
 
   resources :products, except: %i[destroy]
 

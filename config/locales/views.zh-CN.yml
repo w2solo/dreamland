@@ -125,9 +125,6 @@
     welcome_title: "欢迎加入 %{app_name}"
     you_have_successfully: "你已经成功在"
     registered_an_account: "注册了账号。"
-    weekly_digest_subject: "%{title} · %{app_name}"
-    weekly_digest_title: "%{title}"
-    weekly_digest_intro: "本周独立开发者们上架的作品和精华讨论。"
   rss:
     recent_topics_description: "%{name}社区最新发帖."
     recent_topics_title: "%{name}社区"
@@ -443,11 +440,7 @@
     maker_products: 作品
     publish_first: 发布第一个作品
     products_count_html: <span>%{count}</span> 个作品
-    weekly_digest_opt_in: 每周一发送造船周报
     weekly_rss: RSS
-    weekly_unsubscribed: 已取消造船周报邮件。
-    weekly_unsubscribe_invalid: 退订链接无效或已过期。
-    weekly_unsubscribe: 取消订阅周报
   weeklies:
     title: "%{year} 年第 %{week} 周造船周报"
     excellent: 本周精华

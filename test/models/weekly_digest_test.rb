@@ -25,11 +25,4 @@ class WeeklyDigestTest < ActiveSupport::TestCase
   test "invalid id raises not found" do
     assert_raises(ActiveRecord::RecordNotFound) { WeeklyDigest.find("nope") }
   end
-
-  test "mailer sends digest" do
-    create(:product, user: @user, launched_at: Time.zone.now)
-    email = UserMailer.weekly_digest(@user.id, WeeklyDigest.current.to_param)
-    assert_equal [@user.email], email.to
-    assert_includes email.body.encoded, @user.products.first.name
-  end
 end

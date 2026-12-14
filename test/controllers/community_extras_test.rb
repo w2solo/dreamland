@@ -85,11 +85,9 @@ describe SettingsController do
   let(:user) { create :user }
 
   describe "GET /setting/weekly_digest/unsubscribe" do
-    it "turns off digest without login" do
-      token = user.weekly_digest_token
-      get unsubscribe_weekly_digest_path, params: {token: token}
-      assert_redirected_to root_path
-      assert_equal false, user.reload.weekly_digest?
+    it "redirects legacy unsubscribe links to home" do
+      get "/setting/weekly_digest/unsubscribe", params: {token: "legacy"}
+      assert_redirected_to "/"
     end
   end
 end

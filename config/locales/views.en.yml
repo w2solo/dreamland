@@ -124,9 +124,6 @@
     welcome_title: "Welcome to %{app_name}"
     you_have_successfully: "You have successfully registered an account in"
     registered_an_account: "."
-    weekly_digest_subject: "%{title} · %{app_name}"
-    weekly_digest_title: "%{title}"
-    weekly_digest_intro: "Products launched this week and excellent discussions."
   rss:
     recent_topics_description: "Recent Topics in %{name} Forum."
     recent_topics_title: "%{name} Forum"
@@ -436,11 +433,7 @@
     maker_products: Products
     publish_first: Launch your first product
     products_count_html: <span>%{count}</span> products
-    weekly_digest_opt_in: Email me the weekly ship digest
     weekly_rss: RSS
-    weekly_unsubscribed: Weekly digest emails have been turned off.
-    weekly_unsubscribe_invalid: Unsubscribe link is invalid.
-    weekly_unsubscribe: Unsubscribe
   weeklies:
     title: "Week %{week}, %{year} ship digest"
     excellent: Excellent this week
