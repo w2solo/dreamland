@@ -6,7 +6,8 @@
 #
 # 用法（在服务器上，建议 sudo）：
 #   ./bin/deploy
-#   ./bin/deploy --git-pull --backfill
+#   ./bin/deploy --git-pull
+#   ./bin/deploy --git-pull --backfill   # 需要回填存量作品时才加
 #   ./bin/deploy --pull              # 仅当镜像仓库里已经是你们 build 过的 dreamland 镜像
 #
 # 环境变量：
@@ -24,19 +25,19 @@ usage() {
   --build         从 SOURCE_DIR 构建镜像（默认，本 fork 必须走这条）
   --pull          docker-compose pull，不本地 build（镜像必须已是 dreamland）
   --git-pull      构建前 git pull SOURCE_DIR
-  --backfill      重启后执行 products:backfill（幂等，首次上线必做）
-  --skip-backfill 跳过回填
+  --backfill      重启后执行 products:backfill（幂等；会逐个下载封面图，较慢，默认不执行）
+  --skip-backfill 跳过回填（默认行为，保留以兼容旧用法）
   --dry-run       只打印将执行的命令
   -h, --help      显示帮助
 
 示例:
-  sudo HOMELAND_DOCKER_DIR=/opt/homeland-docker ./bin/deploy --git-pull --backfill
+  sudo HOMELAND_DOCKER_DIR=/opt/homeland-docker ./bin/deploy --git-pull
 EOF
 }
 
 MODE="build"
 GIT_PULL=0
-BACKFILL=1
+BACKFILL=0
 DRY_RUN=0
 
 while [[ $# -gt 0 ]]; do
@@ -142,7 +143,7 @@ read_app_image() {
 }
 
 DOCKER_DIR="$(find_docker_dir)" || die "找不到 homeland-docker 目录。请设置 HOMELAND_DOCKER_DIR，例如:
-  sudo HOMELAND_DOCKER_DIR=/path/to/homeland-docker $0 --backfill"
+  sudo HOMELAND_DOCKER_DIR=/path/to/homeland-docker $0 --git-pull"
 
 SOURCE_DIR="${SOURCE_DIR:-$REPO_ROOT}"
 COMPOSE="$(resolve_compose)"
