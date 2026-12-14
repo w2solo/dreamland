@@ -1,0 +1,11 @@
+<% product = notification.target %>
+<% if product.blank? %>
+  <%= t("notifications.source_deleted") %>
+<% else %>
+  <div class="media-heading">
+    <%= t("dock.inbox.boosted_html", product: link_to(product.name, product.path), count: content_tag(:b, notification.boost_count)) %>
+  </div>
+  <% if notification.actor %>
+    <div class="media-content text-muted"><%= t("dock.inbox.boosted_by", actor: notification.actor.login) %></div>
+  <% end %>
+<% end %>

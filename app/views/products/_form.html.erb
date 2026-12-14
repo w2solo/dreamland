@@ -12,9 +12,15 @@
     </label>
   </div>
 
-  <div class="form-group">
-    <label class="control-label"><%= t("activerecord.attributes.product.name") %></label>
-    <%= f.text_field :name, class: "form-control", maxlength: 40, placeholder: t("products.name_placeholder") %>
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label class="control-label"><%= t("activerecord.attributes.product.name") %></label>
+      <%= f.text_field :name, class: "form-control", maxlength: 40, placeholder: t("products.name_placeholder") %>
+    </div>
+    <div class="form-group col-md-6">
+      <label class="control-label"><%= t("activerecord.attributes.product.url") %></label>
+      <%= f.url_field :url, class: "form-control", placeholder: "https://" %>
+    </div>
   </div>
 
   <div class="form-group">
@@ -23,16 +29,11 @@
   </div>
 
   <div class="form-group">
-    <label class="control-label"><%= t("activerecord.attributes.product.url") %></label>
-    <%= f.url_field :url, class: "form-control", placeholder: "https://" %>
-  </div>
-
-  <div class="form-group">
     <label class="control-label"><%= t("activerecord.attributes.product.status") %></label>
-    <div class="product-status-pills">
+    <div class="segmented segmented-radio">
       <% Product.statuses.keys.each do |status| %>
-        <label class="product-status-pill">
-          <%= f.radio_button :status, status %>
+        <label>
+          <%= f.radio_button :status, status, data: { label: t("activerecord.enums.product.status.#{status}"), tone: DockHelper::STATUS_CLASSES[status] } %>
           <span><%= t("activerecord.enums.product.status.#{status}") %></span>
         </label>
       <% end %>
@@ -43,6 +44,12 @@
     <label class="control-label"><%= t("activerecord.attributes.product.body") %></label>
     <%= render "/shared/editor_toolbar" %>
     <%= f.text_area :body, class: "topic-editor form-control", rows: 16, value: @product.body.presence || @product.topic&.body, placeholder: t("products.story_placeholder") %>
+  </div>
+
+  <div class="form-group form-check feedback-check">
+    <%= f.check_box :feedback_wanted, { class: "form-check-input", checked: @product.feedback_wanted.nil? ? @product.topic&.feedback_wanted? : ActiveModel::Type::Boolean.new.cast(@product.feedback_wanted) }, "1", "0" %>
+    <%= f.label :feedback_wanted, t("dock.launch.feedback_label"), class: "form-check-label" %>
+    <small class="form-text"><%= t("dock.launch.feedback_hint") %></small>
   </div>
 
   <div class="form-actions hide-ios">

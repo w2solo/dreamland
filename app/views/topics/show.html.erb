@@ -19,77 +19,49 @@
     })
   </script>
 <% end %>
-<div class="row">
-  <div class="col-lg-9">
-    <div class="topic-detail card">
-      <%= render partial: "topics/topic_info", locals: { topic: @topic, node: @node } %>
-      <% if @topic.product.present? %>
-        <%= render "topics/product_hero", product: @topic.product %>
-      <% end %>
-      <% if @topic.excellent? %>
-        <div class="label-awesome">
-          <i class="fa fa-award awesome"></i> <%= t("topics.excellent_info_html") %>
-          <% if can?(:close, @topic) %>
-            <div class="pull-right">
-              <%= link_to icon_tag("close"), action_topic_path(@topic.id, type: 'normal'), method: :post, remote: true %>
-            </div>
+<% if @product %>
+  <%= render "topics/ship_hero", product: @product %>
+<% end %>
+<div class="dock-layout topic-layout">
+  <div class="dock-main">
+    <% if @product %>
+      <div class="topic-detail card ship-detail">
+        <ul class="nav ship-tabs" role="tablist">
+          <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#ship-intro" role="tab"><%= t("dock.tab_intro") %></a></li>
+          <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#ship-logs" role="tab"><%= t("dock.tab_logs") %> <small><%= @logs.size %></small></a></li>
+          <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#ship-feedback" role="tab"><%= t("dock.tab_feedback") %> <small><%= @topic.replies_count %></small></a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane active" id="ship-intro" role="tabpanel">
+            <%= render "topics/topic_body" %>
+          </div>
+          <div class="tab-pane" id="ship-logs" role="tabpanel">
+            <%= render "topics/ship_timeline", product: @product, logs: @logs %>
+          </div>
+          <div class="tab-pane" id="ship-feedback" role="tabpanel">
+            <%= render "topics/discussion" %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="topic-detail card">
+        <%= render partial: "topics/topic_info", locals: { topic: @topic, node: @node } %>
+        <% if @log_product %>
+          <%= link_to @log_product.path, class: "ship-log-banner" do %>
+            <%= ship_cover_tag(@log_product, css: "ship-thumb") %>
+            <span><%= t("dock.belongs_to_ship", name: @log_product.name) %></span>
+            <%= product_status_tag(@log_product) %>
           <% end %>
-        </div>
-      <% end %>
-      <div class="card-body markdown markdown-toc">
-        <%= raw Setting.before_topic_html %>
-        <%= @topic.body_html %>
-        <%= raw Setting.after_topic_html %>
+        <% end %>
+        <%= render "topics/topic_body" %>
       </div>
-      <div class="card-footer clearfix">
-        <%= render "buttons" %>
-      </div>
-    </div>
-    <%= render partial: "ban_reason" %>
-    <% if @replies.blank? %>
-      <div class="no-result">
-        <%= t("topics.no_replies") %>
-      </div>
-    <% else %>
-      <div id="replies" class="card" data-last-floor="<%= @replies.count(:all) %>">
-        <div class="items card-body">
-          <%= render ReplyComponent.with_collection(@replies, topic: @topic, show_raw: @show_raw) %>
-        </div>
-      </div>
-    <% end %>
-    <% if current_user %>
-      <% if @topic.closed? %>
-        <div class="alert alert-info"><%= t("topics.closed_info_html", closed_at: l(@topic.closed_at, format: :long)) %></div>
-      <% else %>
-        <div id="reply" class="card">
-          <div class="card-body">
-            <div class="card-title hide-ios"><%= t("topics.reply") %></div>
-            <% if can? :create, Reply %>
-              <%= render 'reply_form' %>
-            <% else %>
-              <div class="alert alert-info">
-                <%= t("topics.newbi_info_html") %>
-              </div>
-            <% end %>
-          </div>
-        </div>
-      <% end %>
-    <% else %>
-      <div class="card">
-        <div class="card-body">
-          <div id="reply" class="form box">
-            <div style="padding:20px;" data-turbolinks-action="replace">
-              <%= t("topics.need_login_to_reply_html") %>
-            </div>
-          </div>
-        </div>
-      </div>
+      <%= render "topics/discussion" %>
     <% end %>
   </div>
   <% if !mobile? %>
-    <div class="sidebar hidden-mobile col-lg-3">
-      <%= render 'topic_sidebar' %>
-    </div>
+    <aside class="dock-side sidebar hidden-mobile">
+      <%= render "topic_sidebar" %>
+    </aside>
   <% else %>
     <div class="move-page-buttons">
       <a href="#" class="btn btn-block btn-sm btn-move-page" data-type="top"><i class="fa fa-arrow-up"></i></a>
@@ -97,3 +69,12 @@
     </div>
   <% end %>
 </div>
+<% if @product %>
+  <div class="ship-dock-bar d-md-none">
+    <%= boost_tag(@product, class: "btn") %>
+    <%= product_follow_tag(@product, following: @following_product) %>
+    <% if @product.visit_url? %>
+      <%= link_to @product.url, class: "btn btn-primary", target: "_blank", rel: "nofollow noopener" do %><%= t("dock.visit") %> <i class="fa fa-external-link-alt"></i><% end %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,33 @@
+<aside class="launch-side">
+  <div class="launch-preview" data-placeholder-name="<%= t("products.name_placeholder") %>" data-placeholder-tagline="<%= t("products.tagline_placeholder") %>">
+    <div class="launch-side-label"><%= t("dock.launch.preview") %></div>
+    <article class="ship-card">
+      <span class="ship-card-cover">
+        <% if @product.cover.present? %>
+          <span class="ship-cover has-image" style="background-image: url(<%= @product.cover.url(:large) %>)"></span>
+        <% else %>
+          <span class="ship-cover is-fallback js-preview-initial"><%= @product.name_initial %></span>
+        <% end %>
+        <span class="ship-card-status"><span class="ship-status js-preview-status"></span></span>
+      </span>
+      <div class="ship-card-body">
+        <h3 class="ship-card-name js-preview-name"><%= @product.name %></h3>
+        <p class="ship-card-tagline js-preview-tagline"><%= @product.tagline %></p>
+      </div>
+      <div class="ship-card-footer">
+        <span class="ship-card-maker"><%= user_avatar_tag(current_user, :xs, link: false) %> <%= current_user.login %></span>
+        <span class="btn btn-sm boost-button"><i class="fa fa-caret-up"></i> <span><%= t("dock.boost") %> 0</span></span>
+      </div>
+    </article>
+  </div>
+  <div class="card launch-after">
+    <div class="card-body">
+      <strong><%= t("dock.launch.after_title") %></strong>
+      <ul>
+        <li><%= t("dock.launch.after_1") %></li>
+        <li><%= t("dock.launch.after_2") %></li>
+        <li><%= t("dock.launch.after_3") %></li>
+      </ul>
+    </div>
+  </div>
+</aside>

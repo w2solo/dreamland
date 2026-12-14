@@ -3,31 +3,51 @@
 <div class="row">
   <%= render "sidebar", user: @user %>
 
-  <div class="col-lg-8">
-    <%= render "menu" %>
+  <div class="col-lg-8 captain-main">
+    <section class="card fleet">
+      <div class="card-header"><%= t("dock.captain.fleet") %> <small><%= @products.size %></small></div>
+      <div class="card-body">
+        <% if @products.present? %>
+          <div class="ship-grid ship-grid-3">
+            <%= render ProductComponent.with_collection(@products, show_status: true) %>
+          </div>
+        <% elsif owner?(@user) %>
+          <%= link_to t("products.publish_first"), new_product_path, class: "btn btn-primary" %>
+        <% else %>
+          <p class="text-muted"><%= t("dock.captain.no_ships") %></p>
+        <% end %>
+      </div>
+    </section>
 
-    <%= render "info" %>
-
-    <% if @products.present? || owner?(@user) %>
-      <div class="card user-products">
-        <div class="card-header"><%= t("products.maker_products") %></div>
-        <div class="card-body">
-          <% if @products.present? %>
-            <div class="product-grid product-grid-compact">
-              <%= render ProductComponent.with_collection(@products, variant: "compact") %>
+    <section class="card voyage">
+      <div class="card-header">
+        <%= t("dock.captain.voyage") %>
+        <small class="voyage-legend">
+          <span class="voyage-key is-log"></span><%= t("dock.captain.voyage_logs") %>
+          <span class="voyage-key is-post"></span><%= t("dock.captain.voyage_posts") %>
+        </small>
+      </div>
+      <div class="card-body">
+        <div class="voyage-grid">
+          <% @voyage.weeks.each do |week| %>
+            <div class="voyage-week">
+              <% week.each do |day| %>
+                <i class="voyage-day <%= day.log? ? "is-log" : "lv-#{day.level}" %>" title="<%= l(day.date) %>：<%= day.posts %> + <%= day.logs %>"></i>
+              <% end %>
             </div>
-          <% elsif owner?(@user) %>
-            <%= link_to t("products.publish_first"), new_product_path, class: "btn btn-primary" %>
           <% end %>
         </div>
+        <p class="voyage-summary"><%= t("dock.captain.voyage_summary", days: @voyage.active_days, logs: @voyage.total_logs) %></p>
       </div>
-    <% end %>
+    </section>
+
+    <%= render "menu" %>
+    <%= render "info" %>
 
     <div class="topics topics-<%= action_name %> card">
       <div class="card-body item-list">
-        <%= render TopicComponent.with_collection(@topics) %>
+        <%= render TopicComponent.with_collection(@topics, captains: @captains) %>
       </div>
     </div>
   </div>
-
 </div>

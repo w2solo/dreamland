@@ -1,0 +1,40 @@
+<%= render partial: "ban_reason" %>
+<% if @replies.blank? %>
+  <div class="no-result">
+    <%= t("topics.no_replies") %>
+  </div>
+<% else %>
+  <div id="replies" class="card" data-last-floor="<%= @replies.count(:all) %>">
+    <div class="items card-body">
+      <%= render ReplyComponent.with_collection(@replies, topic: @topic, show_raw: @show_raw) %>
+    </div>
+  </div>
+<% end %>
+<% if current_user %>
+  <% if @topic.closed? %>
+    <div class="alert alert-info"><%= t("topics.closed_info_html", closed_at: l(@topic.closed_at, format: :long)) %></div>
+  <% else %>
+    <div id="reply" class="card">
+      <div class="card-body">
+        <div class="card-title hide-ios"><%= t("topics.reply") %></div>
+        <% if can? :create, Reply %>
+          <%= render 'reply_form' %>
+        <% else %>
+          <div class="alert alert-info">
+            <%= t("topics.newbi_info_html") %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <div class="card">
+    <div class="card-body">
+      <div id="reply" class="form box">
+        <div class="reply-login-hint" data-turbolinks-action="replace">
+          <%= t("topics.need_login_to_reply_html") %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

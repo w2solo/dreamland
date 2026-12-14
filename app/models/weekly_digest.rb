@@ -30,8 +30,53 @@ class WeeklyDigest
     format("%<year>04d-w%<week>02d", year: beginning.cwyear, week: beginning.cweek)
   end
 
+  def range
+    beginning.beginning_of_day..ending.end_of_day
+  end
+
+  # 本周下水的船，按本周收到的助航排序
   def products
-    @products ||= Product.for_week(beginning, ending).includes(:user, :topic)
+    @products ||= Product.with_period_boosts(range)
+      .where(launched_at: range)
+      .order(Arel.sql("COUNT(boosts.id) DESC, products.launched_at DESC"))
+      .preload(:user, :topic).to_a
+  end
+
+  def podium
+    products.first(3)
+  end
+
+  def others
+    products.drop(3)
+  end
+
+  def boosts_count
+    @boosts_count ||= begin
+      topic_ids = Product.launched.pluck(:topic_id)
+      Action.where(action_type: "like", target_type: "Topic", target_id: topic_ids, created_at: range).count
+    end
+  end
+
+  def feedback_count
+    @feedback_count ||= Reply.without_system
+      .where(topic_id: Product.launched.select(:topic_id), created_at: range).count
+  end
+
+  def logs_count
+    @logs_count ||= Topic.without_ban.ship_logs.where(created_at: range).count
+  end
+
+  def previous
+    self.class.new(beginning - 7)
+  end
+
+  def next
+    nxt = self.class.new(beginning + 7)
+    nxt.beginning <= Time.zone.today ? nxt : nil
+  end
+
+  def current?
+    Time.zone.today.between?(beginning, ending)
   end
 
   def excellent_topics

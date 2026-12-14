@@ -1,0 +1,1710 @@
+// 方案 A · 船坞：顶部导航、首页、造船台、作品详情、发布、船长主页、通知、周报
+// 只用 _vars.scss 里的设计 token，深色模式跟随 token 自动切换。
+
+// ---------------------------------------------------------------
+// 顶部导航
+// ---------------------------------------------------------------
+.header {
+  .navbar-header {
+    flex-shrink: 0;
+  }
+
+  .main-nav {
+    align-self: stretch;
+    margin-right: 12px;
+    min-width: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      display: flex;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--text-color1);
+      font-size: var(--font-md);
+      font-weight: 500;
+      white-space: nowrap;
+
+      &:hover {
+        color: var(--ink);
+        background: transparent;
+        text-decoration: none;
+      }
+
+      &.active {
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom-color: var(--ink);
+      }
+    }
+  }
+
+  .form-search {
+    max-width: 280px;
+  }
+
+  .user-bar .btn-publish {
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-fg) !important;
+    font-weight: 600;
+
+    .fa {
+      font-size: 12px;
+    }
+
+    &:hover {
+      background: var(--btn-primary-hover-bg);
+    }
+  }
+}
+
+.mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--navbar-background-color);
+  box-shadow: 0 1px 0 var(--navbar-shadow-color);
+
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .nav-link {
+    padding: 9px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-color2);
+    font-size: var(--font-md);
+    white-space: nowrap;
+
+    &.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+  }
+}
+
+// ---------------------------------------------------------------
+// 两栏布局与通用小件
+// ---------------------------------------------------------------
+.dock-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.dock-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dock-side {
+  min-width: 0;
+
+  .card-header small {
+    margin-left: 6px;
+    color: var(--text-color3);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .dock-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dock-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-base);
+    font-weight: 600;
+  }
+}
+
+.dock-more {
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--gray);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > a,
+  > label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    color: var(--text-color2);
+    font-size: var(--font-md);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+
+    small {
+      color: var(--text-color3);
+      font-size: var(--font-xs);
+    }
+
+    &:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+  }
+
+  > a.active,
+  > label > input:checked + span {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 0 0 1px var(--border), var(--shadow-sm);
+  }
+
+  &.segmented-sm > a {
+    padding: 3px 10px;
+    font-size: var(--font-sm);
+  }
+}
+
+.segmented-radio {
+  label {
+    margin: 0;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-color1);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  &.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+}
+
+// 作品状态
+.ship-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  line-height: 1.7;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ship-status-ok {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.ship-status-wip {
+  color: var(--yellow);
+  background: var(--yellow-light);
+}
+
+.ship-status-end {
+  color: var(--text-color2);
+  background: var(--gray);
+}
+
+// 封面：有图铺满，没图显示首字
+.ship-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-sunken) center / cover no-repeat;
+
+  &.is-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--text-color3);
+    font-size: 28px;
+    font-weight: 800;
+  }
+}
+
+.ship-thumb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-sunken) center / cover no-repeat;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+  font-weight: 700;
+}
+
+// 助航按钮（复用点赞）
+a.boost-button,
+.boost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-color1) !important;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.12s ease-out, border-color 0.12s ease-out, color 0.12s ease-out;
+
+  .fa {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--ink) !important;
+    text-decoration: none;
+  }
+
+  &.active {
+    border-color: transparent;
+    background: var(--accent-soft);
+    color: var(--accent) !important;
+  }
+
+  &.btn {
+    padding: 0.4375rem 0.875rem;
+    font-size: var(--font-md);
+  }
+
+  &.btn-sm {
+    padding: 0.25rem 0.625rem;
+    font-size: var(--font-sm);
+  }
+}
+
+// ---------------------------------------------------------------
+// 作品卡片
+// ---------------------------------------------------------------
+.ship-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.ship-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ship-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1199.98px) {
+  .ship-grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ship-grid-4,
+  .ship-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479.98px) {
+  .ship-grid-4,
+  .ship-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ship-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--radius-lg);
+  background: var(--card-background-color);
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.ship-card-cover {
+  position: relative;
+  display: block;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.ship-card-status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+
+  .ship-status {
+    box-shadow: 0 0 0 1px var(--border);
+    background: var(--surface);
+  }
+}
+
+.ship-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px 10px;
+}
+
+.ship-card-name {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-base);
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  a {
+    color: var(--link-color);
+
+    &:hover {
+      color: var(--brand);
+      text-decoration: none;
+    }
+  }
+}
+
+.ship-card-tagline {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ship-card-log {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 8px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-color2);
+  font-size: var(--font-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+.ship-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 14px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--divider-color);
+}
+
+.ship-card-maker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-color1);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+
+  img {
+    width: 18px;
+    height: 18px;
+  }
+
+  a {
+    overflow: hidden;
+    color: var(--text-color1);
+    text-overflow: ellipsis;
+  }
+}
+
+.ship-card-compact {
+  flex-direction: row;
+  align-items: center;
+
+  .ship-card-cover {
+    flex: 0 0 72px;
+    border-right: 1px solid var(--divider-color);
+    border-bottom: 0;
+  }
+
+  .ship-card-footer {
+    display: none;
+  }
+}
+
+// 少于 2 艘时的邀请格
+.dock-invite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-color2);
+  font-size: var(--font-md);
+
+  strong {
+    color: var(--ink);
+  }
+
+  .btn {
+    margin-top: 6px;
+  }
+}
+
+// ---------------------------------------------------------------
+// 首页 · 船坞
+// ---------------------------------------------------------------
+.dock-launches {
+  margin: 0;
+  padding: 16px 18px 18px;
+
+  // 手机上下水带改成横向滑动
+  @media (max-width: 575.98px) {
+    padding-right: 0;
+
+    .dock-section-head {
+      padding-right: 18px;
+    }
+
+    .ship-grid {
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      grid-template-columns: none;
+      padding-right: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      > * {
+        scroll-snap-align: start;
+      }
+    }
+  }
+}
+
+.dock-feed {
+  min-width: 0;
+}
+
+.dock-feed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-base);
+    font-weight: 600;
+  }
+}
+
+.story-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+a.story-pill:hover {
+  text-decoration: none;
+}
+
+.story-pill-ship {
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+}
+
+.story-pill-feedback {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.captain-badge {
+  overflow: hidden;
+  max-width: 14em;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--green-light);
+  color: var(--green) !important;
+  font-size: var(--font-xs);
+  font-weight: 500 !important;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.topics .topic .story-byline {
+  align-items: center;
+}
+
+// 右栏：我的船 / 勤奋船长 / 加入社区
+.my-ship {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: var(--text-color);
+
+  &:hover {
+    background: var(--hover-bg);
+    text-decoration: none;
+  }
+
+  & + .my-ship {
+    margin-top: 2px;
+  }
+}
+
+.my-ship-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  b {
+    overflow: hidden;
+    font-size: var(--font-md);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.my-ship-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--text-color3);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+
+  > span:not(.ship-status) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .is-up {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.my-ship-count {
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.my-ship-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.captain-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+
+    a {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    small {
+      color: var(--text-color2);
+    }
+  }
+}
+
+.dock-join {
+  strong {
+    display: block;
+    font-size: var(--font-base);
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 6px 0 14px;
+    color: var(--text-color2);
+    font-size: var(--font-md);
+  }
+}
+
+// ---------------------------------------------------------------
+// 社区
+// ---------------------------------------------------------------
+.community-head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  .node-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    h1 {
+      display: inline;
+      margin: 0 8px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .total {
+      color: var(--text-color2);
+      font-size: var(--font-sm);
+    }
+  }
+
+  .summary {
+    color: var(--text-color1);
+    font-size: var(--font-md);
+  }
+}
+
+.node-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------
+// 造船台
+// ---------------------------------------------------------------
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--text-color2);
+    font-size: var(--font-md);
+  }
+}
+
+.ranking {
+  padding: 16px 18px 8px;
+}
+
+.ranking-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking-item {
+  display: grid;
+  grid-template-columns: 24px 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.ranking-no {
+  color: var(--text-color3);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ranking-item:first-child .ranking-no {
+  color: var(--accent);
+}
+
+.ranking-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  small {
+    overflow: hidden;
+    color: var(--text-color2);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.ranking-name {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--font-md);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-count {
+  color: var(--accent);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ranking-empty {
+  margin: 0 0 8px;
+  color: var(--text-color2);
+  font-size: var(--font-md);
+}
+
+.launchpad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.launchpad-sorts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+// ---------------------------------------------------------------
+// 发布作品 / 写航行日志
+// ---------------------------------------------------------------
+.launch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.launch-form-card .card-body {
+  padding: 24px;
+}
+
+.launch-modes {
+  margin-bottom: 20px;
+}
+
+.launch-side {
+  display: grid;
+  gap: 14px;
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: calc(var(--header-height) + 1.25rem);
+  }
+}
+
+.launch-side-label {
+  margin-bottom: 8px;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+}
+
+.launch-after {
+  font-size: var(--font-md);
+
+  ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--text-color2);
+  }
+}
+
+.feedback-check {
+  padding-left: 1.5rem;
+
+  .form-text {
+    display: block;
+  }
+}
+
+// ---------------------------------------------------------------
+// 作品详情
+// ---------------------------------------------------------------
+.ship-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 20px;
+  padding: 22px;
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  background: var(--card-background-color);
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+
+.ship-hero-cover .ship-cover {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.ship-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ship-hero-name {
+  margin: 8px 0 6px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ship-hero-tagline {
+  margin: 0 0 12px;
+  color: var(--text-color1);
+  font-size: var(--font-base);
+}
+
+.ship-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-color3);
+  font-size: var(--font-sm);
+
+  img {
+    width: 22px;
+    height: 22px;
+  }
+
+  a {
+    color: var(--text-color1);
+    font-weight: 600;
+  }
+}
+
+.ship-hero-actions {
+  display: grid;
+  gap: 8px;
+  min-width: 160px;
+
+  @media (max-width: 991.98px) {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  // 手机上由底部操作条代替
+  @media (max-width: 767.98px) {
+    display: none;
+  }
+}
+
+.btn-follow-product.active {
+  background: var(--gray);
+}
+
+.ship-tabs {
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+
+  .nav-link {
+    margin-bottom: -1px;
+    padding: 12px 8px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-color2);
+    font-size: var(--font-md);
+    font-weight: 500;
+
+    small {
+      color: var(--text-color3);
+    }
+
+    &.active {
+      border-bottom-color: var(--ink);
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+}
+
+.ship-detail {
+  #replies,
+  #reply,
+  .no-result {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  #reply {
+    border-top: 1px solid var(--divider-color);
+  }
+}
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 7px;
+    width: 2px;
+    background: var(--divider-color);
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 20px 30px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--text-color3);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  &.is-log::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--text-color1);
+    font-size: var(--font-md);
+  }
+}
+
+.timeline-title {
+  display: block;
+  color: var(--ink);
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+
+.timeline-meta {
+  color: var(--text-color3);
+  font-size: var(--font-sm);
+}
+
+.timeline-empty {
+  margin: 16px 0 0;
+  color: var(--text-color2);
+}
+
+.timeline-foot {
+  margin-top: 20px;
+  font-size: var(--font-sm);
+}
+
+.ship-log-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 32px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-color1);
+  font-size: var(--font-md);
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  > span:not(.ship-thumb):not(.ship-status) {
+    flex: 1;
+  }
+
+  @media (max-width: 480px) {
+    margin: 12px 16px 0;
+  }
+}
+
+.feedback-banner {
+  margin: 20px 32px 0;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: var(--font-md);
+
+  @media (max-width: 480px) {
+    margin: 16px 16px 0;
+  }
+}
+
+.mentioned-products {
+  margin: 0 32px 20px;
+
+  @media (max-width: 480px) {
+    margin: 0 16px 16px;
+  }
+}
+
+.mentioned-label {
+  margin-bottom: 8px;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+}
+
+.mentioned-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+
+  & + .mentioned-product {
+    margin-top: 8px;
+  }
+}
+
+.mentioned-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  small {
+    overflow: hidden;
+    color: var(--text-color2);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// 手机端作品详情底部操作条
+.ship-dock-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  background: var(--navbar-background-color);
+
+  .btn,
+  .boost-button {
+    padding: 8px 6px;
+    font-size: var(--font-md);
+  }
+}
+
+@media (max-width: 767.98px) {
+  // 给底部固定操作条留出位置
+  .ship-detail {
+    margin-bottom: 72px;
+  }
+}
+
+// 帖子页右栏
+.captain-card {
+  .captain-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.35;
+
+      a {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      small {
+        color: var(--text-color2);
+      }
+    }
+  }
+
+  .captain-card-tagline {
+    margin: 10px 0 0;
+    color: var(--text-color1);
+    font-size: var(--font-md);
+  }
+
+  .captain-card-label {
+    margin: 14px 0 4px;
+    color: var(--text-color3);
+    font-size: var(--font-xs);
+  }
+
+  .captain-card-follow {
+    margin-top: 12px;
+  }
+}
+
+.boosters .card-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.topic-share {
+  text-align: center;
+
+  .share-group {
+    margin-top: 12px;
+  }
+}
+
+.reply-login-hint {
+  padding: 8px 4px;
+}
+
+// ---------------------------------------------------------------
+// 船长主页
+// ---------------------------------------------------------------
+.captain-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+  padding: 14px 0;
+  border-block: 1px solid var(--divider-color);
+  text-align: center;
+}
+
+.captain-stat {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color2);
+  font-size: var(--font-xs);
+
+  b {
+    color: var(--ink);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  &:hover {
+    text-decoration: none;
+
+    b {
+      color: var(--brand);
+    }
+  }
+}
+
+.captain-main {
+  .fleet .card-header small,
+  .voyage .card-header small {
+    margin-left: 6px;
+    color: var(--text-color3);
+    font-weight: 500;
+  }
+
+  .users-menu {
+    margin-top: 4px;
+  }
+}
+
+.voyage-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  float: right;
+  font-size: var(--font-xs);
+}
+
+.voyage-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 2px;
+
+  &.is-log {
+    background: var(--accent);
+  }
+
+  &.is-post {
+    background: var(--brand);
+  }
+}
+
+.voyage-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  overflow-x: auto;
+}
+
+.voyage-week {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  gap: 3px;
+  min-width: 8px;
+}
+
+.voyage-day {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--gray);
+
+  &.lv-1 {
+    background: var(--brand);
+    opacity: 0.3;
+  }
+
+  &.lv-2 {
+    background: var(--brand);
+    opacity: 0.6;
+  }
+
+  &.lv-3 {
+    background: var(--brand);
+  }
+
+  &.is-log {
+    background: var(--accent);
+  }
+}
+
+.voyage-summary {
+  margin: 12px 0 0;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+}
+
+// ---------------------------------------------------------------
+// 通知
+// ---------------------------------------------------------------
+.inbox-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.inbox-categories {
+  display: grid;
+  gap: 2px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    color: var(--text-color1);
+    font-size: var(--font-md);
+
+    em {
+      min-width: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: var(--font-xs);
+      font-style: normal;
+      text-align: center;
+    }
+
+    &:hover {
+      background: var(--hover-bg);
+      text-decoration: none;
+    }
+
+    &.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--border), var(--shadow-sm);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    display: flex;
+    overflow-x: auto;
+
+    a {
+      flex-shrink: 0;
+      gap: 6px;
+    }
+  }
+}
+
+.notification-product_boost .media-heading b {
+  color: var(--accent);
+}
+
+// ---------------------------------------------------------------
+// 周报
+// ---------------------------------------------------------------
+.weekly-page {
+  overflow: hidden;
+}
+
+.weekly-cover {
+  padding: 28px 28px 24px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+
+  h1 {
+    max-width: 30em;
+    margin: 6px 0 16px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+}
+
+.weekly-issue {
+  opacity: 0.7;
+  font-size: var(--font-sm);
+}
+
+.weekly-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  dt {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd {
+    margin: 0;
+    opacity: 0.75;
+    font-size: var(--font-sm);
+  }
+}
+
+.weekly-podium {
+  padding: 22px 24px 4px;
+}
+
+.podium-rank {
+  margin-bottom: 6px;
+  color: var(--text-color2);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.podium-slot:first-child .podium-rank {
+  color: var(--accent);
+}
+
+.weekly-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 32px;
+  padding: 18px 24px 20px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: var(--font-base);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.weekly-topics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--divider-color);
+    font-size: var(--font-md);
+  }
+
+  a {
+    color: var(--ink);
+  }
+
+  small {
+    margin-left: 6px;
+    color: var(--text-color3);
+  }
+}
+
+.weekly-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-top: 1px solid var(--divider-color);
+
+  .weekly-rss {
+    color: var(--text-color2);
+    font-size: var(--font-sm);
+  }
+}
+
+// 不支持 aspect-ratio 的旧浏览器（Safari 14 及以下）：用 padding 撑出 16:9，格子给固定高度
+@supports not (aspect-ratio: 1 / 1) {
+  .ship-cover {
+    height: 0;
+    padding-top: 56.25%;
+
+    &.is-fallback {
+      position: relative;
+      display: block;
+      line-height: 0;
+    }
+  }
+
+  .voyage-day {
+    height: 10px;
+  }
+}

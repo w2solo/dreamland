@@ -1,40 +1,55 @@
-<div id="topic-sidebar" data-spy="affix" data-offset-bottom="65">
-  <div class="card">
+<div id="topic-sidebar">
+  <div class="card captain-card">
     <div class="card-body">
-      <%= render ProfileCardComponent.new(user: @topic.user) %>
+      <div class="captain-card-head">
+        <%= user_avatar_tag(@topic.user, :md) %>
+        <div>
+          <%= user_name_tag(@topic.user) %>
+          <% if @topic.user %>
+            <small>@<%= @topic.user.login %><% if @author_products.present? || @product %> · <%= t("dock.topic.captain_ships", count: @author_products.size + (@product ? 1 : 0)) %><% end %></small>
+          <% end %>
+        </div>
+      </div>
+      <% if @topic.user&.tagline.present? %>
+        <p class="captain-card-tagline"><%= @topic.user.tagline %></p>
+      <% end %>
+      <% if @author_products.present? %>
+        <div class="captain-card-label"><%= @product ? t("dock.captain_other_ships") : t("dock.captain.fleet") %></div>
+        <% @author_products.each do |product| %>
+          <%= link_to product.path, class: "my-ship" do %>
+            <%= ship_cover_tag(product, css: "ship-thumb") %>
+            <span class="my-ship-info">
+              <b><%= product.name %></b>
+              <span class="my-ship-meta"><%= product_status_tag(product) %><span>▲ <%= product.boosts_count %></span></span>
+            </span>
+          <% end %>
+        <% end %>
+      <% end %>
+      <% if @topic.user && current_user && current_user.id != @topic.user_id %>
+        <div class="captain-card-follow"><%= follow_user_tag(@topic.user, class: "btn btn-default btn-block") %></div>
+      <% end %>
     </div>
   </div>
-  <div class="card">
+
+  <% if @product && @boosters.present? %>
+    <div class="card boosters">
+      <div class="card-header"><%= t("dock.boosters") %> <small><%= @topic.likes_count %></small></div>
+      <div class="card-body">
+        <% @boosters.each do |user| %><%= user_avatar_tag(user, :sm) %><% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="card topic-share">
     <div class="card-body">
-      <div class="buttons">
-        <div class="group likes opts">
-          <%= likeable_tag(@topic) %>
-        </div>
-        <div class="group">
-          <div class="opts">
-            <%= topic_follow_tag(@topic) %>
-            <%= topic_favorite_tag(@topic) %>
-            <% if can?(:manage, @topic) || can?(:close, @topic) %>
-              <span class="dropdown">
-                <a href="#" data-toggle="dropdown">
-                  <%= icon_tag("ellipsis-v") %>
-                </a>
-                <%= render "menu" %>
-              </span>
-            <% end %>
-          </div>
-        </div>
-      </div>
-      <hr />
-      <div class="group">
-        <%= social_share_button_tag h("#{@topic.title}") %>
-      </div>
-      <hr />
       <div class="reply-buttons">
         <div class="total">
           <%= t("topics.total_replies_html", count: @topic.replies_count) %>
         </div>
         <%= reward_user_tag(@topic.user) %>
+      </div>
+      <div class="group share-group">
+        <%= social_share_button_tag h("#{@topic.title}") %>
       </div>
     </div>
   </div>

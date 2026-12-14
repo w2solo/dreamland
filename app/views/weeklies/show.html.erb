@@ -1,39 +1,79 @@
 <% title_tag @digest.title %>
+<% podium = @digest.podium %>
 
-<div class="weekly-page">
-  <div class="card">
-    <div class="card-body">
-      <h1><%= @digest.title %></h1>
-      <p class="text-muted"><%= l(@digest.beginning) %> – <%= l(@digest.ending) %></p>
-      <p>
-        <%= link_to t("products.weekly_rss"), weekly_path(format: :rss) %>
-        ·
-        <%= link_to t("products.view_all"), products_path %>
-      </p>
+<div class="weekly-page card">
+  <header class="weekly-cover">
+    <div class="weekly-issue">
+      <%= t("dock.weekly.issue", year: @digest.beginning.cwyear, week: @digest.beginning.cweek) %>
+      · <%= l(@digest.beginning, format: :short) %> — <%= l(@digest.ending, format: :short) %>
     </div>
-  </div>
+    <h1>
+      <% if @digest.products.any? %>
+        <%= t(@digest.current? ? "dock.weekly.headline" : "dock.weekly.headline_past", count: @digest.products.size) %><%= t("dock.weekly.headline_top", name: podium.first.name) if podium.first.period_boosts.positive? %>
+      <% else %>
+        <%= t("dock.weekly.headline_empty") %>
+      <% end %>
+    </h1>
+    <dl class="weekly-stats">
+      <div><dt><%= @digest.products.size %></dt><dd><%= t("dock.weekly.stat_launched") %></dd></div>
+      <div><dt><%= @digest.boosts_count %></dt><dd><%= t("dock.weekly.stat_boosts") %></dd></div>
+      <div><dt><%= @digest.feedback_count %></dt><dd><%= t("dock.weekly.stat_feedback") %></dd></div>
+      <div><dt><%= @digest.logs_count %></dt><dd><%= t("dock.weekly.stat_logs") %></dd></div>
+    </dl>
+  </header>
 
-  <div class="products-section">
-    <h2 class="products-section-title"><%= t("products.this_week") %></h2>
-    <% if @digest.products.present? %>
-      <div class="product-grid">
-        <%= render ProductComponent.with_collection(@digest.products) %>
-      </div>
-    <% else %>
-      <div class="card"><div class="card-body text-muted"><%= t("products.empty") %></div></div>
-    <% end %>
-  </div>
+  <% if podium.any? %>
+    <section class="weekly-podium ship-grid ship-grid-3">
+      <% podium.each_with_index do |product, index| %>
+        <div class="podium-slot">
+          <div class="podium-rank">
+            <%= t("dock.weekly.rank", n: index + 1) %><% if product.period_boosts.positive? %> · ▲ <%= product.period_boosts %><% end %>
+          </div>
+          <%= render ProductComponent.new(product: product) %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
 
-  <div class="products-section">
-    <h2 class="products-section-title"><%= t("weeklies.excellent") %></h2>
-    <div class="topics card">
-      <div class="card-body item-list">
-        <% if @digest.excellent_topics.present? %>
-          <%= render TopicComponent.with_collection(@digest.excellent_topics) %>
-        <% else %>
-          <div class="text-muted"><%= t("weeklies.no_excellent") %></div>
+  <div class="weekly-columns">
+    <section>
+      <h2><%= t("dock.weekly.others") %></h2>
+      <% if @digest.others.any? %>
+        <% @digest.others.each do |product| %>
+          <%= link_to product.path, class: "my-ship" do %>
+            <%= ship_cover_tag(product, css: "ship-thumb") %>
+            <span class="my-ship-info">
+              <b><%= product.name %></b>
+              <span class="my-ship-meta"><span><%= product.tagline %></span></span>
+            </span>
+            <span class="my-ship-count">▲ <%= product.period_boosts %></span>
+          <% end %>
         <% end %>
-      </div>
-    </div>
+      <% else %>
+        <p class="text-muted"><%= t("products.empty") %></p>
+      <% end %>
+    </section>
+    <section>
+      <h2><%= t("dock.weekly.excellent") %></h2>
+      <% if @digest.excellent_topics.any? %>
+        <ul class="weekly-topics">
+          <% @digest.excellent_topics.each do |topic| %>
+            <li><%= link_to topic.title, topic_path(topic) %> <small><%= topic.user&.login %></small></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted"><%= t("dock.weekly.no_excellent") %></p>
+      <% end %>
+    </section>
   </div>
+
+  <footer class="weekly-nav">
+    <%= link_to "← #{t("dock.weekly.previous")}", weekly_issue_path(@digest.previous.to_param), class: "btn btn-default btn-sm" %>
+    <%= link_to t("dock.weekly.rss"), weekly_path(format: :rss), class: "weekly-rss" %>
+    <% if (nxt = @digest.next) %>
+      <%= link_to "#{t("dock.weekly.next")} →", (nxt.current? ? weekly_path : weekly_issue_path(nxt.to_param)), class: "btn btn-default btn-sm" %>
+    <% else %>
+      <span class="btn btn-default btn-sm disabled"><%= t("dock.weekly.next") %> →</span>
+    <% end %>
+  </footer>
 </div>

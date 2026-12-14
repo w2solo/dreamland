@@ -14,7 +14,7 @@ class Node < ApplicationRecord
   form_select :name
 
   def self.topic_form_options
-    sorted.where.not(id: Setting.product_node_id.to_i).name_options
+    sorted.where.not(id: Setting.product_node_id.to_i).where.not(name: SHIP_LOG_NODE_NAME).name_options
   end
 
   def self.suggested_for_intent(intent)
@@ -29,6 +29,13 @@ class Node < ApplicationRecord
       return node if node
     end
     nil
+  end
+
+  SHIP_LOG_NODE_NAME = "航行日志"
+
+  # 航行日志统一放在这个节点，避免被当成作品帖回填进造船台
+  def self.ship_log_node
+    find_by(name: SHIP_LOG_NODE_NAME) || create!(name: SHIP_LOG_NODE_NAME, summary: "船长们的开发进展")
   end
 
   def self.find_builtin_node(id, name)

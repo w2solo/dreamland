@@ -28,7 +28,7 @@ describe WeekliesController do
   describe "GET /weekly/:id" do
     it "shows a historical week" do
       date = Date.commercial(2024, 10)
-      product = create(:product, user: user, launched_at: date.to_time)
+      product = create(:product, user: user, launched_at: date.in_time_zone)
       get weekly_issue_path("2024-w10")
       assert_equal 200, response.status
       assert_includes response.body, product.name

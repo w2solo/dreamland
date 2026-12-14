@@ -1,4 +1,4 @@
-<% cache([topic, topic.user_avatar_raw, type]) do %>
+<% cache([topic, topic.user_avatar_raw, type, flagship&.id, flagship&.name]) do %>
   <article class="topic crayons-story topic-<%= topic.id %>" data-prefetch="<%= main_app.topic_path(topic) %>">
     <div class="story-meta">
       <div class="avatar">
@@ -6,6 +6,7 @@
       </div>
       <div class="story-byline">
         <%= user_name_tag(topic.user) %>
+        <%= captain_badge(topic.user_id, captains) %>
         <span class="story-date hidden-mobile">
           <% if topic.last_reply_user_login.blank? %>
             <%= raw t("common.created_at", time: timeago(topic.created_at))%>
@@ -24,7 +25,13 @@
       <%= topic_close_tag(topic) %>
     </h3>
     <div class="story-tags">
-      <% if topic.node&.name.present? %>
+      <% if log_product %>
+        <%= link_to log_product.name, main_app.topic_path(log_product.topic_id || topic), class: "story-pill story-pill-ship", title: t("dock.ship_log") %>
+      <% end %>
+      <% if topic.feedback_wanted? %>
+        <span class="story-pill story-pill-feedback"><%= t("dock.seeking_feedback") %></span>
+      <% end %>
+      <% if topic.node&.name.present? && !log_product %>
         <%= link_to main_app.node_topics_path(topic.node_id), class: "crayons-tag", data: { node: topic.node.name } do %>
           <span class="crayons-tag-prefix">#</span><%= topic.node.name %>
         <% end %>

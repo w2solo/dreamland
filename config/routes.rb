@@ -13,7 +13,7 @@ Rails.application.routes.draw do
   resources :devices
   resources :teams
 
-  root to: "topics#index"
+  root to: "home#index"
   match "/uploads/:path(![large|lg|md|sm|xs])", to: "home#uploads", via: :get, constraints: {
     path: /[\w\d.\/\-]+/i
   }
@@ -25,7 +25,13 @@ Rails.application.routes.draw do
   # 周报邮件已下线，旧邮件里的退订链接直接回首页
   get "setting/weekly_digest/unsubscribe", to: redirect("/")
 
-  resources :products, except: %i[destroy]
+  resources :products, except: %i[destroy] do
+    member do
+      post :follow
+      delete :unfollow
+    end
+  end
+  resources :ship_logs, only: %i[new create]
 
   devise_for :users, path: "account", controllers: {
     registrations: "users/registrations",

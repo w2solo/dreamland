@@ -10,6 +10,7 @@ const AppView = Backbone.View.extend({
 
   events: {
     "click a.likeable": "likeable",
+    "click a.btn-follow-product": "followProduct",
     "click .header .form-search .btn-search": "openHeaderSearchBox",
     "click .header .form-search .btn-close": "closeHeaderSearchBox",
     "click a.button-block-user": "blockUser",
@@ -43,6 +44,32 @@ const AppView = Backbone.View.extend({
     $(".alert").alert();
     $(".dropdown-toggle").dropdown();
     $('[data-toggle="tooltip"]').tooltip();
+
+    // 作品详情：从通知点进某条回复时，直接切到“反馈讨论”标签
+    if (/^#reply/.test(location.hash) && $(".ship-tabs").length) {
+      $('.ship-tabs a[href="#ship-feedback"]').tab("show");
+    }
+
+    // 发布作品：表单变化实时反映到右侧预览卡片
+    const $form = $(".product-form");
+    if ($form.length) {
+      const $preview = $(".launch-preview");
+      const sync = () => {
+        const name = $form.find("[name='product[name]']").val() || $preview.data("placeholder-name");
+        const tagline = $form.find("[name='product[tagline]']").val() || $preview.data("placeholder-tagline");
+        const status = $form.find("[name='product[status]']:checked");
+        $preview.find(".js-preview-name").text(name);
+        $preview.find(".js-preview-tagline").text(tagline);
+        $preview.find(".js-preview-initial").text((name || "").trim().charAt(0));
+        if (status.length) {
+          $preview.find(".js-preview-status")
+            .text(status.data("label"))
+            .attr("class", `ship-status js-preview-status ship-status-${status.data("tone")}`);
+        }
+      };
+      $form.off("input.preview change.preview").on("input.preview change.preview", sync);
+      sync();
+    }
 
     // Bind Ctrl+Enter for submit
     $(".cell_comments_new textarea").unbind("keydown");
@@ -110,8 +137,15 @@ const AppView = Backbone.View.extend({
       if (!preview) {
         return;
       }
-      preview.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+      const url = URL.createObjectURL(file);
+      preview.style.backgroundImage = `url(${url})`;
       preview.classList.add("has-image");
+      const cardCover = document.querySelector(".launch-preview .ship-cover");
+      if (cardCover) {
+        cardCover.style.backgroundImage = `url(${url})`;
+        cardCover.classList.add("has-image");
+        cardCover.classList.remove("is-fallback");
+      }
     });
   },
 
@@ -169,11 +203,7 @@ const AppView = Backbone.View.extend({
         .data("count", likes_count)
         .attr("title", "")
         .removeClass("active");
-      if (likes_count === 0) {
-        $("span", $el).text("");
-      } else {
-        $("span", $el).text(`${likes_count} ${i18n.t("common.likes")}`);
-      }
+      this.renderLikeLabel($el, likes_count);
     }
     $el.data("remote-loaded", 0);
     return false;
@@ -185,7 +215,43 @@ const AppView = Backbone.View.extend({
       .attr("title", i18n.t("common.unlike"))
       .addClass("active")
       .addClass("animate");
-    return $("span", el).text(`${likes_count} ${i18n.t("common.likes")}`);
+    return this.renderLikeLabel(el, likes_count);
+  },
+
+  // 助航按钮带 data-label，显示成“助航 12”；普通点赞显示“12 个赞”
+  renderLikeLabel($el, count) {
+    $el.each((_, node) => {
+      const $node = $(node);
+      const label = $node.data("label");
+      let text;
+      if (label) {
+        text = `${label} ${count}`;
+      } else {
+        text = count === 0 ? "" : `${count} ${i18n.t("common.likes")}`;
+      }
+      $("span", $node).text(text);
+    });
+  },
+
+  // 关注这艘船
+  followProduct(e) {
+    if (!App.isLogined()) {
+      location.href = "/account/sign_in";
+      return false;
+    }
+    const $btn = $(e.currentTarget);
+    const id = $btn.data("id");
+    const following = $btn.data("following") === 1;
+    let count = parseInt($btn.data("count")) || 0;
+    count = following ? Math.max(count - 1, 0) : count + 1;
+    $.ajax({ url: `/products/${id}/${following ? "unfollow" : "follow"}`, type: following ? "DELETE" : "POST" });
+    const label = following ? $btn.data("label-follow") : $btn.data("label-following");
+    $(`.btn-follow-product[data-id='${id}']`)
+      .data("following", following ? 0 : 1)
+      .data("count", count)
+      .toggleClass("active", !following)
+      .text(`${label} · ${count}`);
+    return false;
   },
 
   initCable() {
@@ -266,7 +332,7 @@ const AppView = Backbone.View.extend({
     const userId = btn.data("id");
     const span = btn.find("span");
     const followerCounter = $(
-      `.follow-info .followers[data-login="${userId}"] .counter`
+      `.captain-stats .captain-followers[data-login="${userId}"] b`
     );
     if (btn.hasClass("active")) {
       $.ajax({

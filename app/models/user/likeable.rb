@@ -15,7 +15,9 @@ class User
     def like(likeable)
       return false if likeable.blank?
       return false if likeable.user_id == id
-      create_action(:like, target: likeable)
+      action = create_action(:like, target: likeable)
+      Notification.notify_product_boost(likeable, self) if likeable.is_a?(Topic)
+      action
     end
 
     def unlike(likeable)

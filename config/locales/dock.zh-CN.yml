@@ -1,0 +1,135 @@
+zh-CN:
+  menu:
+    weekly: "周报"
+  notifications:
+    product_logged: "%{product} 发布了航行日志：%{target}"
+    product_boosted: "%{product} 收到了新的助航"
+  products:
+    publish_short: "发布"
+  ship_logs:
+    new_title: 写航行日志
+    need_product: 先发布一艘船，才能给它写航行日志。
+    create_success: 航行日志已发布，关注这艘船的人会收到通知。
+    ship: 哪艘船
+    title_placeholder: 例如：v1.2 支持中文提问
+    body_placeholder: 这次做了什么、数据有什么变化、踩了什么坑……
+    submit: 发布日志
+  dock:
+    join_title: "%{count} 位独立开发者在这里造船"
+    join_desc: 分享作品、交换反馈、一起把船开出去。
+    join_cta: 加入社区
+    this_week: 本周下水
+    this_week_count: "最近 7 天下水 · %{count} 艘"
+    sorted_by_boosts: 按助航排序
+    view_launchpad: 造船台
+    empty_week_title: 本周还没几艘新船下水
+    empty_week_desc: 来做第一个？
+    feed: 船坞动态
+    tabs:
+      all: 全部
+      logs: 航行日志
+      feedback: 求反馈
+      discuss: 讨论
+    feed_empty: 这里还没有内容。
+    my_ships: 我的船
+    this_week_short: 本周
+    write_log: 写航行日志
+    launch_new: 发布新船
+    launch_first: 发布第一艘船
+    no_ships: 你还没有发布过作品。
+    diligent: 本周最勤奋的船长
+    diligent_logs: "%{count} 篇航行日志"
+    boost: 助航
+    boosts: "助航 %{count}"
+    feedback_short: "反馈 %{count}"
+    seeking_feedback: 求反馈
+    ship_log: 航行日志
+    captain_of: "船长 · %{name}"
+    visit: 访问
+    visit_product: 访问产品
+    follow_ship: 关注这艘船
+    following_ship: 已关注
+    boosters: 助航的人
+    captain_other_ships: 船长的其他船
+    follow_captain: 关注船长
+    tab_intro: 介绍
+    tab_logs: 航行日志
+    tab_feedback: 反馈讨论
+    logs_empty: 船长还没有写航行日志。
+    logs_hint: 关注这艘船，有新日志会通知你。
+    timeline_launched: 下水
+    timeline_launched_desc: 发布到造船台
+    belongs_to_ship: 这是 %{name} 的航行日志
+    mentioned_products: 提到的作品
+    launched_on: "%{date} 下水"
+    reads: "%{count} 次浏览"
+    launchpad:
+      title: 造船台
+      subtitle: "%{total} 艘船 · 本周下水 %{week} 艘"
+      ranking: 本周助航榜
+      ranking_hint: 每周一 0 点清零
+      ranking_empty: 本周还没有船收到助航，去给喜欢的作品助个航吧。
+      all: 全部
+      sort_boosts: 助航最多
+      sort_newest: 最新下水
+      sort_updated: 最近更新
+      range_week: 本周
+      range_month: 本月
+      range_all: 全部
+      empty: 没有符合条件的作品。
+      latest_log: 日志：%{title}
+    launch:
+      mode_product: 发布新作品
+      mode_log: 写航行日志
+      preview: 预览 · 首页下水带
+      after_title: 下水之后
+      after_1: 出现在首页的本周下水带
+      after_2: 进入造船台和本周助航榜
+      after_3: 以后可以给它写航行日志
+      feedback_label: 求反馈
+      feedback_hint: 勾选后帖子带“求反馈”标记，出现在船坞动态的“求反馈”里
+    community:
+      new_topic: 发起讨论
+      hot_nodes: 热门节点
+      all_nodes: 全部
+    topic:
+      toc: 目录
+      captain_ships: "%{count} 艘船"
+    captain:
+      ships: 艘船
+      boosts: 收到助航
+      followers: 关注者
+      fleet: 船队
+      voyage: 航程
+      voyage_logs: 航行日志
+      voyage_posts: 发帖与回复
+      voyage_summary: "过去一年活跃 %{days} 天，写了 %{logs} 篇航行日志"
+      no_ships: 还没有发布作品
+    inbox:
+      title: 通知
+      categories:
+        all: 全部
+        ships: 我的船
+        replies: 回复和提及
+        following: 关注的动态
+        system: 系统
+      boosted_html: "%{product} 今天收到 %{count} 次助航"
+      boosted_by: "%{actor} 等人"
+      logged_html: "你关注的 %{product} 发布了航行日志"
+    weekly:
+      issue: "%{year} 年第 %{week} 周"
+      headline: "本周 %{count} 艘船下水"
+      headline_past: "这一周 %{count} 艘船下水"
+      headline_top: "，%{name} 拿下最多助航"
+      headline_empty: 本周还没有新船下水
+      stat_launched: 艘下水
+      stat_boosts: 次助航
+      stat_feedback: 条反馈
+      stat_logs: 篇航行日志
+      rank: "第 %{n} 名"
+      others: 本周其他下水
+      excellent: 精华讨论
+      previous: 上一期
+      next: 下一期
+      rss: RSS 订阅
+      no_excellent: 本周没有新的精华帖。

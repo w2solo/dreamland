@@ -1,0 +1,136 @@
+en:
+  menu:
+    home: "Home"
+    weekly: "Weekly"
+  notifications:
+    product_logged: "%{product} posted a ship log: %{target}"
+    product_boosted: "%{product} got new boosts"
+  products:
+    publish_short: "New"
+  ship_logs:
+    new_title: Write a ship log
+    need_product: Launch a product first, then you can write ship logs for it.
+    create_success: Ship log published. Followers of this product will be notified.
+    ship: Product
+    title_placeholder: "e.g. v1.2 adds Chinese questions"
+    body_placeholder: What changed, what the numbers say, what went wrong…
+    submit: Publish log
+  dock:
+    join_title: "%{count} indie makers ship here"
+    join_desc: Share products, trade feedback, ship together.
+    join_cta: Join the community
+    this_week: Launched this week
+    this_week_count: "Launched in the last 7 days · %{count}"
+    sorted_by_boosts: By boosts
+    view_launchpad: Launchpad
+    empty_week_title: Few launches so far this week
+    empty_week_desc: Be the first?
+    feed: Dock activity
+    tabs:
+      all: All
+      logs: Ship logs
+      feedback: Feedback wanted
+      discuss: Discussions
+    feed_empty: Nothing here yet.
+    my_ships: My products
+    this_week_short: This week
+    write_log: Write a ship log
+    launch_new: Launch new
+    launch_first: Launch your first product
+    no_ships: You have not launched anything yet.
+    diligent: Busiest makers this week
+    diligent_logs: "%{count} ship logs"
+    boost: Boost
+    boosts: "Boost %{count}"
+    feedback_short: "Feedback %{count}"
+    seeking_feedback: Feedback wanted
+    ship_log: Ship log
+    captain_of: "Maker · %{name}"
+    visit: Visit
+    visit_product: Visit product
+    follow_ship: Follow product
+    following_ship: Following
+    boosters: Boosted by
+    captain_other_ships: Other products by this maker
+    follow_captain: Follow maker
+    tab_intro: About
+    tab_logs: Ship logs
+    tab_feedback: Feedback
+    logs_empty: No ship logs yet.
+    logs_hint: Follow this product to get notified about new logs.
+    timeline_launched: Launched
+    timeline_launched_desc: Published to the launchpad
+    belongs_to_ship: A ship log of %{name}
+    mentioned_products: Products mentioned
+    launched_on: "Launched %{date}"
+    reads: "%{count} views"
+    launchpad:
+      title: Launchpad
+      subtitle: "%{total} products · %{week} launched this week"
+      ranking: Boost ranking this week
+      ranking_hint: Resets every Monday
+      ranking_empty: No boosts yet this week. Boost something you like.
+      all: All
+      sort_boosts: Most boosted
+      sort_newest: Newest
+      sort_updated: Recently updated
+      range_week: This week
+      range_month: This month
+      range_all: All time
+      empty: No products match these filters.
+      latest_log: "Log: %{title}"
+    launch:
+      mode_product: Launch a product
+      mode_log: Write a ship log
+      preview: Preview · homepage card
+      after_title: After launch
+      after_1: Shows up in this week's launches on the homepage
+      after_2: Enters the launchpad and the weekly boost ranking
+      after_3: You can write ship logs for it later
+      feedback_label: Feedback wanted
+      feedback_hint: Adds a "feedback wanted" tag and lists it under that tab
+    community:
+      new_topic: New topic
+      hot_nodes: Popular nodes
+      all_nodes: All
+    topic:
+      toc: Contents
+      captain_ships: "%{count} products"
+    captain:
+      ships: products
+      boosts: boosts
+      followers: followers
+      fleet: Products
+      voyage: Activity
+      voyage_logs: Ship logs
+      voyage_posts: Topics & replies
+      voyage_summary: "Active %{days} days in the past year, %{logs} ship logs"
+      no_ships: No products yet
+    inbox:
+      title: Notifications
+      categories:
+        all: All
+        ships: My products
+        replies: Replies & mentions
+        following: Following
+        system: System
+      boosted_html: "%{product} got %{count} boosts today"
+      boosted_by: "%{actor} and others"
+      logged_html: "%{product}, which you follow, posted a ship log"
+    weekly:
+      issue: "Week %{week}, %{year}"
+      headline: "%{count} launches this week"
+      headline_past: "%{count} launches that week"
+      headline_top: ", %{name} got the most boosts"
+      headline_empty: No launches this week yet
+      stat_launched: launched
+      stat_boosts: boosts
+      stat_feedback: feedback
+      stat_logs: ship logs
+      rank: "No. %{n}"
+      others: Other launches this week
+      excellent: Excellent topics
+      previous: Previous
+      next: Next
+      rss: RSS
+      no_excellent: No excellent topics this week.

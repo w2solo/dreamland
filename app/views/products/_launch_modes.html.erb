@@ -1,0 +1,4 @@
+<nav class="segmented launch-modes">
+  <%= link_to t("dock.launch.mode_product"), new_product_path, class: ("active" if mode == :product) %>
+  <%= link_to t("dock.launch.mode_log"), new_ship_log_path, class: ("active" if mode == :log) %>
+</nav>

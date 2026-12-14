@@ -78,6 +78,7 @@ class Ability
       can :create, Product
     end
     can %i[update], Product, user_id: user.id
+    can %i[follow unfollow], Product
   end
 
   def roles_for_replies

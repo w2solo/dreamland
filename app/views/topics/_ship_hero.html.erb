@@ -1,0 +1,36 @@
+<% content_for :header do %>
+  <div class="navbar-topic-title">
+    <a href="#" class="topic-title pull-left" title="<%= product.name %>" data-type="top">
+      <h1><span class="title"><%= product.name %></span></h1>
+    </a>
+  </div>
+<% end %>
+<section class="ship-hero">
+  <div class="ship-hero-cover"><%= ship_cover_tag(product) %></div>
+  <div class="ship-hero-body">
+    <div class="ship-hero-tags">
+      <%= product_status_tag(product) %>
+      <% if @topic.feedback_wanted? %><span class="story-pill story-pill-feedback"><%= t("dock.seeking_feedback") %></span><% end %>
+    </div>
+    <h1 class="ship-hero-name"><%= product.name %></h1>
+    <% if product.tagline.present? %><p class="ship-hero-tagline"><%= product.tagline %></p><% end %>
+    <div class="ship-hero-meta">
+      <%= user_avatar_tag(product.user, :sm) %>
+      <%= user_name_tag(product.user) %>
+      <span>
+        <%= t("dock.launched_on", date: l((product.launched_at || product.created_at).to_date, format: :long)) %>
+        · <%= t("dock.reads", count: @topic.hits.to_i) %>
+      </span>
+      <% if can?(:update, product) %>
+        · <%= link_to t("products.edit_title"), edit_product_path(product) %>
+      <% end %>
+    </div>
+  </div>
+  <div class="ship-hero-actions">
+    <% if product.visit_url? %>
+      <%= link_to product.url, class: "btn btn-primary", target: "_blank", rel: "nofollow noopener" do %><%= t("dock.visit_product") %> <i class="fa fa-external-link-alt"></i><% end %>
+    <% end %>
+    <%= boost_tag(product, class: "btn") %>
+    <%= product_follow_tag(product, following: @following_product) %>
+  </div>
+</section>

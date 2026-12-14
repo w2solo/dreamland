@@ -1,0 +1,37 @@
+<% title_tag t("ship_logs.new_title") %>
+<div class="launch-layout">
+  <div class="card launch-form-card">
+    <div class="card-body">
+      <%= render "products/launch_modes", mode: :log %>
+      <%= form_for @topic, url: ship_logs_path, html: { class: "form ship-log-form" } do |f| %>
+        <%= render "shared/error_messages", target: @topic %>
+        <div class="form-group">
+          <label class="control-label"><%= t("ship_logs.ship") %></label>
+          <%= f.select :log_product_id, @products.map { |p| [p.name, p.id] }, {}, class: "form-control" %>
+        </div>
+        <div class="form-group">
+          <label class="control-label"><%= t("activerecord.attributes.topic.title") %></label>
+          <%= f.text_field :title, class: "form-control", placeholder: t("ship_logs.title_placeholder") %>
+        </div>
+        <div class="form-group">
+          <%= render "/shared/editor_toolbar" %>
+          <%= f.text_area :body, class: "topic-editor form-control", rows: 14, placeholder: t("ship_logs.body_placeholder") %>
+        </div>
+        <div class="form-group form-check feedback-check">
+          <%= f.check_box :feedback_wanted, class: "form-check-input" %>
+          <%= f.label :feedback_wanted, t("dock.launch.feedback_label"), class: "form-check-label" %>
+          <small class="form-text"><%= t("dock.launch.feedback_hint") %></small>
+        </div>
+        <div class="form-actions">
+          <%= f.submit t("ship_logs.submit"), class: "btn btn-primary", data: { disable_with: t("common.saving") } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <aside class="launch-side">
+    <div class="launch-side-label"><%= t("ship_logs.ship") %></div>
+    <% @products.first(3).each do |product| %>
+      <%= render ProductComponent.new(product: product, show_status: true) %>
+    <% end %>
+  </aside>
+</div>

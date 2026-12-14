@@ -1,0 +1,30 @@
+<div class="card-body ship-timeline">
+  <ol class="timeline">
+    <% logs.each do |log| %>
+      <li class="timeline-item is-log">
+        <%= link_to log.title, topic_path(log), class: "timeline-title" %>
+        <span class="timeline-meta">
+          <%= timeago(log.created_at) %> · ♥ <%= log.likes_count %> · <%= log.replies_count %> <%= t("common.comments") %>
+          <% if log.feedback_wanted? %> · <span class="story-pill story-pill-feedback"><%= t("dock.seeking_feedback") %></span><% end %>
+        </span>
+        <% if (excerpt = strip_tags(log.body_html).squish.truncate(140)).present? %>
+          <p><%= excerpt %></p>
+        <% end %>
+      </li>
+    <% end %>
+    <li class="timeline-item is-milestone">
+      <span class="timeline-title"><%= t("dock.timeline_launched") %></span>
+      <span class="timeline-meta"><%= l((product.launched_at || product.created_at).to_date, format: :long) %> · <%= t("dock.timeline_launched_desc") %></span>
+    </li>
+  </ol>
+  <% if logs.empty? %>
+    <p class="timeline-empty"><%= t("dock.logs_empty") %></p>
+  <% end %>
+  <div class="timeline-foot">
+    <% if current_user&.id == product.user_id %>
+      <%= link_to t("dock.write_log"), new_ship_log_path(product_id: product.id), class: "btn btn-primary btn-sm" %>
+    <% else %>
+      <span class="text-muted"><%= t("dock.logs_hint") %></span>
+    <% end %>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 <div class="opts">
   <% if !turbolinks_ios? %>
-    <%= likeable_tag(@topic) %>
+    <%# 作品帖的点赞就是助航，按钮已经在顶部的作品名片里 %>
+    <%= likeable_tag(@topic) unless @product %>
     <%= topic_follow_tag(@topic) %>
     <%= topic_favorite_tag(@topic) %>
   <% end %>

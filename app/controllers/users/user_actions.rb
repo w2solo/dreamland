@@ -86,6 +86,8 @@ module Users
       @topics = @user.topics.fields_for_list.high_likes.page(params[:page])
       @replies = @user.replies.without_system.fields_for_list.recent.includes(:topic).limit(10)
       @products = @user.products.launched.includes(:topic, :user).by_launch
+      @captains = Product.flagships_for([@user.id])
+      @voyage = UserVoyage.new(@user)
     end
   end
 end

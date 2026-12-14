@@ -3,30 +3,17 @@
 <% end %>
 <!-- @suggest_topics maybe nil or ActiveRecord::Relation, but we need an array -->
 <% @suggest_topics = @suggest_topics.to_a %>
-<%= render "topics/node_info", node: @node %>
-<% if action_name == "index" && @weekly_products.present? %>
-  <div class="weekly-strip card">
-    <div class="card-body">
-      <div class="weekly-strip-header">
-        <h2><%= t("products.this_week") %></h2>
-        <%= link_to t("products.view_all"), products_path %>
-      </div>
-      <div class="product-grid product-grid-strip">
-        <%= render ProductComponent.with_collection(@weekly_products) %>
-      </div>
-    </div>
-  </div>
-<% end %>
-<div class="row">
-  <div class="col-lg-9">
-    <div class="topics topics-<%= action_name %>">
+<div class="dock-layout">
+  <div class="dock-main">
+    <div class="topics topics-<%= action_name %> community-list">
+      <%= render "topics/node_info", node: @node %>
       <div class="item-list">
         <% if @suggest_topics.present? %>
-          <%= render TopicComponent.with_collection(@suggest_topics, type: "suggest") %>
+          <%= render TopicComponent.with_collection(@suggest_topics, type: "suggest", captains: @captains) %>
         <% end %>
-        <%= render TopicComponent.with_collection(@topics) %>
+        <%= render TopicComponent.with_collection(@topics, captains: @captains) %>
       </div>
-      <% if  @topics.total_pages > 1 %>
+      <% if @topics.total_pages > 1 %>
         <div class="feed-pagination clearfix">
           <% if (action_name.in? %(index recent)) && (controller_name == "topics") %>
             <%= paginate @topics, total_pages: Topic.total_pages %>
@@ -47,7 +34,7 @@
       </script>
     <% end %>
   </div>
-  <div class="sidebar col-lg-3">
+  <aside class="dock-side sidebar">
     <%= render "topics/sidebar_for_topic_index" %>
-  </div>
+  </aside>
 </div>

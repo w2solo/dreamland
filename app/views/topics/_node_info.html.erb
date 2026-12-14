@@ -1,9 +1,11 @@
-<div class="node-header <%= "node-header-with-node" if node %> hide-ios">
-  <% if !node.blank? %>
-    <div class="title">
-      <%= node.name %>
-      <span class="total"><%= t("topics.total_topics_html", count: node.topics_count) %></span>
-      <div class="pull-right">
+<div class="community-head <%= "community-head-node" if node %> hide-ios">
+  <% if node.present? %>
+    <div class="node-title">
+      <div>
+        <h1><%= node.name %></h1>
+        <span class="total"><%= t("topics.total_topics_html", count: node.topics_count) %></span>
+      </div>
+      <div class="node-actions">
         <% if node.collapse_summary? %>
           <a class="btn btn-sm btn-default" data-toggle="collapse" href="#node-summary"><i class="fa fa-lightbulb-o"></i></a>
         <% end %>
@@ -14,32 +16,25 @@
       <%= sanitize_markdown node.summary_html %>
     </div>
   <% else %>
-    <ul class="filter nav maker-filters feed-tabs">
-      <li class="<%= ' active' if action_name == 'index' %>">
-        <a href="<%= main_app.topics_path %>" data-turbolinks-action="replace"><%= t("topics.topic_list.latest") %></a>
-      </li>
-      <li class="<%= ' active' if action_name == 'newproduct' || controller_name == 'products' %>">
-        <a href="<%= main_app.products_path %>" data-turbolinks-action="replace"><%= t("topics.topic_list.newproduct") %></a>
-      </li>
-      <li class="<%= ' active' if action_name == 'last' %>">
-        <%= link_to(t("topics.topic_list.recent"), main_app.last_topics_path, data: { 'turbolinks-action': 'replace' }) %>
-      </li>
-      <li class="<%= ' active' if action_name == 'excellent' %>">
-        <a href="<%= main_app.excellent_topics_path %>" data-turbolinks-action="replace"><i class="fa fa-award"></i> <%= t("topics.topic_list.excellent") %></a>
-      </li>
-      <li class="<%= ' active' if action_name == 'popular' %>">
-        <a href="<%= main_app.popular_topics_path %>" data-turbolinks-action="replace"><%= t("topics.topic_list.popular") %></a>
-      </li>
-      <% if can?(:ban, Topic) %>
-        <li class="<%= ' active' if action_name == 'banned' %>">
-          <%= link_to(t("topics.topic_list.banned"), main_app.banned_topics_path, data: { 'turbolinks-action': 'replace' }) %>
-        </li>
-      <% end %>
+    <nav class="segmented feed-tabs">
+      <%= link_to t("topics.topic_list.latest"), main_app.topics_path, class: ("active" if action_name == "index"), data: { "turbolinks-action": "replace" } %>
+      <%= link_to t("topics.topic_list.recent"), main_app.last_topics_path, class: ("active" if action_name == "last"), data: { "turbolinks-action": "replace" } %>
+      <%= link_to t("topics.topic_list.excellent"), main_app.excellent_topics_path, class: ("active" if action_name == "excellent"), data: { "turbolinks-action": "replace" } %>
+      <%= link_to t("topics.topic_list.popular"), main_app.popular_topics_path, class: ("active" if action_name == "popular"), data: { "turbolinks-action": "replace" } %>
       <% if !mobile? %>
-        <li class="<%= ' active' if action_name == 'last_reply' %>">
-          <%= link_to(t("topics.topic_list.last_reply"), main_app.last_reply_topics_path, data: { 'turbolinks-action': 'replace' }) %>
-        </li>
+        <%= link_to t("topics.topic_list.last_reply"), main_app.last_reply_topics_path, class: ("active" if action_name == "last_reply"), data: { "turbolinks-action": "replace" } %>
       <% end %>
-    </ul>
+      <% if can?(:ban, Topic) %>
+        <%= link_to t("topics.topic_list.banned"), main_app.banned_topics_path, class: ("active" if action_name == "banned"), data: { "turbolinks-action": "replace" } %>
+      <% end %>
+    </nav>
+  <% end %>
+  <% if @hot_nodes.present? %>
+    <div class="node-chips">
+      <%= link_to t("dock.community.all_nodes"), main_app.topics_path, class: "chip#{' active' if node.blank? && action_name == 'index'}" %>
+      <% @hot_nodes.each do |hot| %>
+        <%= link_to hot.name, main_app.node_topics_path(hot.id), class: "chip#{' active' if node&.id == hot.id}" %>
+      <% end %>
+    </div>
   <% end %>
 </div>

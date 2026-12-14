@@ -1,15 +1,19 @@
 # frozen_string_literal: true
 
 class ProductComponent < ApplicationComponent
-  attr_reader :product, :variant
+  attr_reader :product, :variant, :show_status, :latest_logs
 
-  delegate :timeago, to: :helpers
+  delegate :timeago, :boost_tag, :product_status_tag, :ship_cover_tag, to: :helpers
 
   with_collection_parameter :product
 
-  def initialize(product:, variant: "card")
+  # variant: card（默认）| compact（侧栏一行）
+  # latest_logs: product_id => 最近一篇航行日志，传了就在卡片上显示
+  def initialize(product:, variant: "card", show_status: false, latest_logs: nil)
     @product = product
     @variant = variant
+    @show_status = show_status
+    @latest_logs = latest_logs
   end
 
   def render?
@@ -24,8 +28,8 @@ class ProductComponent < ApplicationComponent
     product.topic
   end
 
-  def likes_count
-    topic&.likes_count.to_i
+  def latest_log
+    latest_logs && latest_logs[product.id]
   end
 
   def replies_count

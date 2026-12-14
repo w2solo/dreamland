@@ -1,48 +1,70 @@
 <% title_tag @page_title || t("menu.products") %>
-<%= render "topics/node_info", node: nil %>
+<% filter = { status: @status, sort: (@sort if @sort != "boosts"), range: (@range if @range != "all") } %>
 
-<div class="row">
-  <div class="col-lg-9">
-    <div class="products-board">
-      <% if @this_week_products.present? %>
-        <div class="products-section">
-          <h2 class="products-section-title"><%= t("products.this_week") %> · <%= @this_week_products.size %></h2>
-          <div class="product-grid">
-            <%= render ProductComponent.with_collection(@this_week_products) %>
-          </div>
-        </div>
+<div class="launchpad">
+  <div class="page-head">
+    <div>
+      <h1><%= t("dock.launchpad.title") %></h1>
+      <p><%= t("dock.launchpad.subtitle", total: number_with_delimiter(@total_count), week: @weekly_count) %></p>
+    </div>
+    <%= link_to new_product_path, class: "btn btn-primary" do %><i class="fa fa-plus"></i> <%= t("products.new_title") %><% end %>
+  </div>
+
+  <section class="card ranking">
+    <div class="dock-section-head">
+      <h2><%= t("dock.launchpad.ranking") %></h2>
+      <span class="dock-more"><%= t("dock.launchpad.ranking_hint") %></span>
+    </div>
+    <% if @ranking.any? %>
+      <ol class="ranking-list">
+        <% @ranking.each_with_index do |product, index| %>
+          <li class="ranking-item">
+            <em class="ranking-no"><%= index + 1 %></em>
+            <%= link_to product.path, class: "ranking-thumb", title: product.name do %><%= ship_cover_tag(product, css: "ship-thumb") %><% end %>
+            <span class="ranking-info">
+              <%= link_to product.name, product.path, class: "ranking-name" %>
+              <small><%= product.tagline %></small>
+            </span>
+            <span class="ranking-count" title="<%= t("dock.launchpad.ranking") %>">▲ <%= product.period_boosts %></span>
+          </li>
+        <% end %>
+      </ol>
+    <% else %>
+      <p class="ranking-empty"><%= t("dock.launchpad.ranking_empty") %></p>
+    <% end %>
+  </section>
+
+  <div class="launchpad-filters">
+    <nav class="segmented">
+      <%= link_to t("dock.launchpad.all"), products_path(filter.merge(status: nil).compact), class: ("active" if @status.blank?) %>
+      <% Product.statuses.keys.each do |status| %>
+        <%= link_to products_path(filter.merge(status: status).compact), class: ("active" if @status == status) do %>
+          <%= t("activerecord.enums.product.status.#{status}") %> <small><%= @status_counts[status].to_i %></small>
+        <% end %>
       <% end %>
+    </nav>
+    <div class="launchpad-sorts">
+      <nav class="chips">
+        <% ProductsController::SORTS.each do |sort| %>
+          <%= link_to t("dock.launchpad.sort_#{sort}"), products_path(filter.merge(sort: (sort if sort != "boosts")).compact), class: "chip#{' active' if @sort == sort}" %>
+        <% end %>
+      </nav>
+      <nav class="segmented segmented-sm">
+        <% %w[week month all].each do |range| %>
+          <%= link_to t("dock.launchpad.range_#{range}"), products_path(filter.merge(range: (range if range != "all")).compact), class: ("active" if @range == range) %>
+        <% end %>
+      </nav>
+    </div>
+  </div>
 
-      <div class="products-section">
-        <h2 class="products-section-title"><%= t("products.earlier") %></h2>
-        <% if @earlier_products.present? %>
-          <div class="product-grid">
-            <%= render ProductComponent.with_collection(@earlier_products) %>
-          </div>
-        <% else %>
-          <div class="card">
-            <div class="card-body text-center text-muted"><%= t("products.empty") %></div>
-          </div>
-        <% end %>
-        <% if @earlier_products.respond_to?(:total_pages) && @earlier_products.total_pages > 1 %>
-          <div class="card-footer clearfix">
-            <%= paginate @earlier_products %>
-          </div>
-        <% end %>
-      </div>
+  <% if @products.any? %>
+    <div class="ship-grid ship-grid-4">
+      <%= render ProductComponent.with_collection(@products, show_status: true, latest_logs: @latest_logs) %>
     </div>
-  </div>
-  <div class="sidebar col-lg-3">
-    <%= render "topics/sidebar_for_topic_index" %>
-    <div class="card sidebar-tips">
-      <div class="card-header"><%= t("products.how_to_launch") %></div>
-      <div class="card-body">
-        <ol class="product-launch-steps">
-          <li><%= t("products.how_to_launch_step1") %></li>
-          <li><%= t("products.how_to_launch_step2") %></li>
-          <li><%= t("products.how_to_launch_step3") %></li>
-        </ol>
-      </div>
-    </div>
-  </div>
+    <% if @products.total_pages > 1 %>
+      <div class="feed-pagination clearfix"><%= paginate @products %></div>
+    <% end %>
+  <% else %>
+    <div class="card"><div class="card-body no-result"><%= t("dock.launchpad.empty") %></div></div>
+  <% end %>
 </div>

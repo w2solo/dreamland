@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_09_18_131000) do
+ActiveRecord::Schema.define(version: 2026_12_14_120000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -257,6 +257,7 @@ ActiveRecord::Schema.define(version: 2026_09_18_131000) do
     t.datetime "launched_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "followers_count", default: 0, null: false
     t.index ["launched_at"], name: "index_products_on_launched_at"
     t.index ["topic_id"], name: "index_products_on_topic_id", unique: true
     t.index ["user_id"], name: "index_products_on_user_id"
@@ -357,11 +358,14 @@ ActiveRecord::Schema.define(version: 2026_09_18_131000) do
     t.datetime "updated_at"
     t.datetime "closed_at"
     t.integer "team_id"
+    t.integer "log_product_id"
+    t.boolean "feedback_wanted", default: false, null: false
     t.index ["deleted_at"], name: "index_topics_on_deleted_at"
     t.index ["grade"], name: "index_topics_on_grade"
     t.index ["last_active_mark"], name: "index_topics_on_last_active_mark"
     t.index ["last_reply_id"], name: "index_topics_on_last_reply_id"
     t.index ["likes_count"], name: "index_topics_on_likes_count"
+    t.index ["log_product_id"], name: "index_topics_on_log_product_id"
     t.index ["node_id", "deleted_at"], name: "index_topics_on_node_id_and_deleted_at"
     t.index ["suggested_at"], name: "index_topics_on_suggested_at"
     t.index ["team_id"], name: "index_topics_on_team_id"

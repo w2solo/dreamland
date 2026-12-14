@@ -9,12 +9,16 @@ class Product < ApplicationRecord
 
   belongs_to :user, required: true
   belongs_to :topic, optional: true, touch: true
+  # 航行日志：船长发布的开发进展，挂在这艘船下面
+  has_many :logs, -> { without_ban.order(created_at: :desc) }, class_name: "Topic", foreign_key: :log_product_id
 
   mount_uploader :cover, CoverUploader
 
   enum status: {building: 0, shipped: 1, sunset: 2}
 
   attr_accessor :body
+  # 发布时带到作品帖上：勾选后作品帖显示“求反馈”
+  attr_accessor :feedback_wanted
 
   validates :name, presence: true, length: {maximum: 40}
   validates :tagline, length: {maximum: 80}
@@ -38,8 +42,63 @@ class Product < ApplicationRecord
   scope :by_launch, -> { order(Arel.sql("#{table_name}.launched_at DESC NULLS LAST, #{table_name}.id DESC")) }
 
   def self.this_week
-    range = Time.zone.now.beginning_of_week..Time.zone.now.end_of_week
-    launched.where(launched_at: range).by_launch
+    launched.where(launched_at: current_week_range).by_launch
+  end
+
+  def self.current_week_range
+    Time.zone.now.beginning_of_week..Time.zone.now.end_of_week
+  end
+
+  # 附带 period_boosts：区间内作品帖收到的点赞数（助航），按它排序。
+  # 助航复用作品帖的点赞，不另建表；“本周助航榜”就是本周新增的点赞。
+  def self.with_period_boosts(range)
+    join = sanitize_sql_array([<<~SQL, range.begin, range.end])
+      LEFT JOIN actions AS boosts ON boosts.target_type = 'Topic'
+        AND boosts.action_type = 'like'
+        AND boosts.target_id = products.topic_id
+        AND boosts.created_at BETWEEN ? AND ?
+    SQL
+    launched.joins(join)
+      .group("products.id")
+      .select("products.*, COUNT(boosts.id) AS period_boosts")
+  end
+
+  def self.boost_ranking(range, limit: 6)
+    with_period_boosts(range)
+      .having("COUNT(boosts.id) > 0")
+      .order(Arel.sql("COUNT(boosts.id) DESC, products.launched_at DESC"))
+      .preload(:user, :topic)
+      .limit(limit)
+  end
+
+  # product_id => 最近一篇航行日志
+  def self.latest_logs_for(products)
+    ids = Array(products).map(&:id)
+    return {} if ids.empty?
+
+    Topic.without_ban.where(log_product_id: ids)
+      .select("DISTINCT ON (log_product_id) id, log_product_id, title, created_at")
+      .order(Arel.sql("log_product_id, created_at DESC"))
+      .index_by(&:log_product_id)
+  end
+
+  # user_id => 这位船长最热的一艘船，用于在帖子列表里显示“船长 · 船名”
+  def self.flagships_for(user_ids)
+    ids = Array(user_ids).compact.uniq
+    return {} if ids.empty?
+
+    launched.where(user_id: ids)
+      .select("DISTINCT ON (products.user_id) products.id, products.user_id, products.name, products.topic_id, products.status")
+      .order(Arel.sql("products.user_id, topics.likes_count DESC, products.id DESC"))
+      .index_by(&:user_id)
+  end
+
+  def boosts_count
+    topic&.likes_count.to_i
+  end
+
+  def period_boosts
+    self[:period_boosts].to_i
   end
 
   def self.for_week(beginning, ending)
@@ -131,7 +190,8 @@ class Product < ApplicationRecord
         user: user,
         node: node,
         title: name,
-        body: body
+        body: body,
+        feedback_wanted: ActiveModel::Type::Boolean.new.cast(feedback_wanted) || false
       )
       unless launch_topic.save
         copy_topic_errors(launch_topic)
@@ -152,6 +212,7 @@ class Product < ApplicationRecord
 
   def update_launch(attrs)
     story = attrs.delete(:body)
+    wants_feedback = attrs.delete(:feedback_wanted)
     assign_attributes(attrs)
     self.body = story unless story.nil?
 
@@ -162,6 +223,7 @@ class Product < ApplicationRecord
       if topic
         topic_attrs = {title: name}
         topic_attrs[:body] = story if story.present?
+        topic_attrs[:feedback_wanted] = ActiveModel::Type::Boolean.new.cast(wants_feedback) unless wants_feedback.nil?
         topic.update!(topic_attrs)
       end
     end

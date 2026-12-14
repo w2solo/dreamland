@@ -1,0 +1,37 @@
+<% if @topic.excellent? %>
+  <div class="label-awesome">
+    <i class="fa fa-award awesome"></i> <%= t("topics.excellent_info_html") %>
+    <% if can?(:close, @topic) %>
+      <div class="pull-right">
+        <%= link_to icon_tag("close"), action_topic_path(@topic.id, type: 'normal'), method: :post, remote: true %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+<% if @topic.feedback_wanted? && !@product %>
+  <div class="feedback-banner"><i class="fa fa-comments"></i> <%= t("dock.seeking_feedback") %></div>
+<% end %>
+<div class="card-body markdown markdown-toc">
+  <%= raw Setting.before_topic_html %>
+  <%= @topic.body_html %>
+  <%= raw Setting.after_topic_html %>
+</div>
+<% if @mentioned_products.present? %>
+  <div class="mentioned-products">
+    <div class="mentioned-label"><%= t("dock.mentioned_products") %></div>
+    <% @mentioned_products.each do |product| %>
+      <div class="mentioned-product">
+        <%= link_to product.path, class: "mentioned-cover" do %><%= ship_cover_tag(product, css: "ship-thumb") %><% end %>
+        <span class="mentioned-info">
+          <%= link_to product.name, product.path %>
+          <small><%= product.tagline %></small>
+        </span>
+        <%= product_status_tag(product) %>
+        <%= boost_tag(product, class: "btn btn-sm") %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+<div class="card-footer clearfix">
+  <%= render "buttons" %>
+</div>

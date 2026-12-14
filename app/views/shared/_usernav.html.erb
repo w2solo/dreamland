@@ -11,10 +11,13 @@
       <a href="<%= main_app.notifications_path %>" class="nav-link <%= badge_class %>" title="<%= t("common.notifications") %>"><i class="fa fa-bell"></i><span class="count"><%= unread_notify_count %></span></a>
     </li>
     <li class="nav-item dropdown">
-      <a href="#" id="navbar-new-menu" class="nav-link dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        <i class="fa fa-plus"></i>
+      <a href="#" id="navbar-new-menu" class="nav-link dropdown-toggle btn-publish" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <i class="fa fa-plus"></i><span class="d-none d-sm-inline"><%= t("products.publish_short") %></span>
       </a>
       <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbar-new-menu">
+        <%= link_to t("products.new_title"), main_app.new_product_path, class: "dropdown-item" %>
+        <%= link_to t("ship_logs.new_title"), main_app.new_ship_log_path, class: "dropdown-item" %>
+        <div class="dropdown-divider"></div>
         <%= link_to t("topics.new_topic"), main_app.new_topic_path, class: "dropdown-item" %>
         <% if can?(:create, Team) && Setting.has_module?(:team) %>
           <div class="dropdown-divider"></div>

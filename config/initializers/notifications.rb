@@ -22,3 +22,26 @@ Notifications.configure do
   # If you use Devise, current_user is correct
   # self.current_user_method = 'current_user'
 end
+
+# 通知中心按来源分类（?category=ships|replies|following|system），见 Notification::CATEGORIES
+Rails.application.config.to_prepare do
+  Notifications::NotificationsController.class_eval do
+    before_action :load_notification_categories, only: :index
+
+    private
+
+    def notifications
+      raise "You need reqiure user login for /notifications page." unless current_user
+      scope = Notification.where(user_id: current_user.id)
+      types = Notification::CATEGORIES[params[:category]]
+      types ? scope.where(notify_type: types) : scope
+    end
+
+    def load_notification_categories
+      @category = params[:category].presence_in(Notification::CATEGORIES.keys) || "all"
+      unread = Notification.where(user_id: current_user.id, read_at: nil).group(:notify_type).count
+      @category_unread = Notification::CATEGORIES.transform_values { |types| unread.values_at(*types).compact.sum }
+      @category_unread["all"] = unread.values.sum
+    end
+  end
+end

@@ -16,7 +16,7 @@ class WeeklyDigestTest < ActiveSupport::TestCase
 
   test "find by year-week id" do
     date = Date.commercial(2025, 3)
-    product = create(:product, user: @user, launched_at: date.to_time)
+    product = create(:product, user: @user, launched_at: date.in_time_zone)
     digest = WeeklyDigest.find("2025-w03")
     assert_equal date.beginning_of_week, digest.beginning
     assert_includes digest.products.map(&:id), product.id

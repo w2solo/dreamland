@@ -23,10 +23,13 @@ class Topic < ApplicationRecord
   belongs_to :last_reply, class_name: "Reply", required: false
   has_many :replies, dependent: :destroy
   has_one :product, dependent: :destroy
+  # 航行日志所属的船
+  belongs_to :log_product, class_name: "Product", optional: true, touch: true
 
   validates :user_id, :title, :body, :node_id, presence: true
 
   validate :check_topic_ban_words, on: :create
+  validate :check_log_product_owner
 
   counter :hits, default: 0
 
@@ -44,6 +47,8 @@ class Topic < ApplicationRecord
   scope :no_reply, -> { where(replies_count: 0) }
   scope :popular, -> { where("likes_count > 5") }
   scope :without_ban, -> { where.not(grade: :ban) }
+  scope :ship_logs, -> { where.not(log_product_id: nil) }
+  scope :seeking_feedback, -> { where(feedback_wanted: true) }
   scope :without_hide_nodes, -> { exclude_column_ids("node_id", Topic.topic_index_hide_node_ids) }
 
   scope :without_node_ids, ->(ids) { exclude_column_ids("node_id", ids) }
@@ -105,6 +110,17 @@ class Topic < ApplicationRecord
   def floor_of_reply(reply)
     reply_index = reply_ids.index(reply.id)
     reply_index + 1
+  end
+
+  def ship_log?
+    log_product_id.present?
+  end
+
+  def check_log_product_owner
+    return if log_product_id.blank?
+    return if log_product && log_product.user_id == user_id
+
+    errors.add(:log_product_id, :invalid)
   end
 
   def check_topic_ban_words

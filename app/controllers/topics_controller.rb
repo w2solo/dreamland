@@ -20,7 +20,7 @@ class TopicsController < ApplicationController
     if current_user
       @read_topic_ids = current_user.filter_readed_topics(@topics + @suggest_topics)
     end
-    @weekly_products = Product.this_week.includes(:user, :topic).limit(4)
+    prepare_index_sidebar
   end
 
   def feed
@@ -33,6 +33,7 @@ class TopicsController < ApplicationController
     @topics = topics_scope(@node.topics, without_nodes: false).last_actived.page(params[:page])
     @page_title = "#{@node.name} &raquo; #{t("menu.topics")}"
     @page_title = [@node.name, t("menu.topics")].join(" · ")
+    prepare_index_sidebar
     render action: "index"
   end
 
@@ -55,6 +56,8 @@ class TopicsController < ApplicationController
 
     @has_followed = current_user&.follow_topic?(@topic)
     @has_favorited = current_user&.favorite_topic?(@topic)
+
+    prepare_show_context
   end
 
   def read
@@ -119,6 +122,7 @@ class TopicsController < ApplicationController
     @topic.team_id = ability_team_id
     @topic.title = topic_params[:title]
     @topic.body = topic_params[:body]
+    @topic.feedback_wanted = topic_params[:feedback_wanted] if topic_params.key?(:feedback_wanted)
     @topic.save
   end
 
@@ -186,7 +190,38 @@ class TopicsController < ApplicationController
   end
 
   def topic_params
-    params.require(:topic).permit(:title, :body, :node_id, :team_id)
+    params.require(:topic).permit(:title, :body, :node_id, :team_id, :feedback_wanted)
+  end
+
+  # 社区列表右栏：热门节点；列表里作者名后的船名
+  def prepare_index_sidebar
+    @current = ["/topics"]
+    hidden = Topic.topic_index_hide_node_ids + [Setting.product_node_id.to_i]
+    @hot_nodes = Node.where.not(id: hidden).hots.limit(10).to_a
+    load_captains(Array(@topics) + Array(@suggest_topics))
+  end
+
+  # 帖子页：作品帖展开成作品详情，航行日志挂回所属的船，正文里提到的站内作品展开成卡片
+  def prepare_show_context
+    @product = @topic.product
+    @log_product = @topic.log_product
+    @current = [(@product || @log_product).present? ? "/products" : "/topics"]
+
+    owner_products = @topic.user ? @topic.user.products.launched.includes(:topic).by_launch.to_a : []
+    @author_products = owner_products.reject { |p| p.id == @product&.id }.first(3)
+
+    if @product
+      @logs = @product.logs.includes(:user).limit(30).to_a
+      @boosters = @topic.like_by_users.order("actions.id desc").limit(14).to_a
+      @following_product = current_user&.follow_product?(@product)
+    end
+
+    linked_ids = @topic.body.to_s.scan(%r{/topics/(\d+)}).flatten.map(&:to_i).uniq - [@topic.id]
+    @mentioned_products = if linked_ids.any?
+      Product.launched.where(topic_id: linked_ids).includes(:user, :topic).limit(3).to_a
+    else
+      []
+    end
   end
 
   def ability_team_id

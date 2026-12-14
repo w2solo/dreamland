@@ -1,0 +1,10 @@
+<% topic = notification.target %>
+<% product = notification.second_target %>
+<% if topic.blank? || product.blank? %>
+  <%= t("notifications.source_deleted") %>
+<% else %>
+  <div class="media-heading">
+    <%= t("dock.inbox.logged_html", product: link_to(product.name, product.path)) %>
+  </div>
+  <div class="media-content"><%= topic_title_tag(topic) %></div>
+<% end %>

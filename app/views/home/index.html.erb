@@ -1,0 +1,113 @@
+<% title_tag Setting.app_name %>
+
+<div class="dock-layout">
+  <div class="dock-main">
+    <section class="card dock-launches">
+      <div class="dock-section-head">
+        <h2><%= t("dock.this_week_count", count: @weekly_count) %></h2>
+        <%= link_to "#{t("dock.sorted_by_boosts")} · #{t("dock.view_launchpad")} →", products_path, class: "dock-more" %>
+      </div>
+      <% if @weekly_products.size >= 2 %>
+        <div class="ship-grid ship-grid-4">
+          <%= render ProductComponent.with_collection(@weekly_products) %>
+        </div>
+      <% else %>
+        <div class="ship-grid ship-grid-4">
+          <%= render ProductComponent.with_collection(@weekly_products) %>
+          <div class="dock-invite">
+            <strong><%= t("dock.empty_week_title") %></strong>
+            <span><%= t("dock.empty_week_desc") %></span>
+            <%= link_to t("products.new_title"), new_product_path, class: "btn btn-primary btn-sm" %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="topics dock-feed">
+      <div class="dock-feed-head">
+        <h2><%= t("dock.feed") %></h2>
+        <nav class="segmented">
+          <% %w[all logs feedback discuss].each do |tab| %>
+            <%= link_to t("dock.tabs.#{tab}"), dock_tab_path(tab), class: ("active" if @tab == tab), data: { "turbolinks-action": "replace" } %>
+          <% end %>
+        </nav>
+      </div>
+      <div class="item-list">
+        <% if @topics.any? %>
+          <%= render TopicComponent.with_collection(@topics, captains: @captains) %>
+        <% else %>
+          <div class="no-result"><%= t("dock.feed_empty") %></div>
+        <% end %>
+      </div>
+      <% if @topics.total_pages > 1 %>
+        <div class="feed-pagination clearfix"><%= paginate @topics %></div>
+      <% end %>
+    </section>
+    <% if current_user && @read_topic_ids.any? %>
+      <script type="text/javascript">
+        <% @read_topic_ids.each do |id| %>$(".topic-<%= id.to_i %>").addClass("topic-visited");<% end %>
+      </script>
+    <% end %>
+  </div>
+
+  <aside class="dock-side sidebar">
+    <% if current_user %>
+      <div class="card my-ships">
+        <div class="card-header"><%= t("dock.my_ships") %> <small><%= t("dock.this_week_short") %></small></div>
+        <div class="card-body">
+          <% if @my_products.present? %>
+            <% @my_products.each do |product| %>
+              <%= link_to product.path, class: "my-ship" do %>
+                <%= ship_cover_tag(product, css: "ship-thumb") %>
+                <span class="my-ship-info">
+                  <b><%= product.name %></b>
+                  <span class="my-ship-meta">
+                    <%= product_status_tag(product) %>
+                    <span class="<%= "is-up" if product.period_boosts.positive? %>">▲ +<%= product.period_boosts %></span>
+                    <span><%= t("dock.feedback_short", count: product.topic&.replies_count.to_i) %></span>
+                  </span>
+                </span>
+              <% end %>
+            <% end %>
+            <div class="my-ship-actions">
+              <%= link_to t("dock.write_log"), new_ship_log_path, class: "btn btn-primary" %>
+              <%= link_to t("dock.launch_new"), new_product_path, class: "btn btn-default" %>
+            </div>
+          <% else %>
+            <p class="text-muted"><%= t("dock.no_ships") %></p>
+            <%= link_to t("dock.launch_first"), new_product_path, class: "btn btn-primary btn-block" %>
+          <% end %>
+        </div>
+      </div>
+    <% else %>
+      <div class="card dock-join">
+        <div class="card-body">
+          <strong><%= t("dock.join_title", count: number_with_delimiter(Rails.cache.fetch("dock/users_count", expires_in: 1.hour) { User.unscoped.count })) %></strong>
+          <p><%= t("dock.join_desc") %></p>
+          <%= link_to t("dock.join_cta"), new_user_registration_path, class: "btn btn-primary btn-block" unless Setting.sso_enabled? %>
+          <%= link_to t("common.login"), new_user_session_path, class: "btn btn-default btn-block" %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @diligent_captains.present? %>
+      <div class="card diligent-captains">
+        <div class="card-header"><%= t("dock.diligent") %></div>
+        <div class="card-body">
+          <% @diligent_captains.each do |user, count| %>
+            <div class="captain-row">
+              <%= user_avatar_tag(user, :md) %>
+              <span>
+                <%= user_name_tag(user) %>
+                <small><%= t("dock.diligent_logs", count: count) %></small>
+              </span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render "topics/sidebar_box_tips" %>
+    <%= raw Setting.topic_index_sidebar_html %>
+  </aside>
+</div>
