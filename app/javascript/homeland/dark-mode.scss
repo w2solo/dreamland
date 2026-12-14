@@ -1,4 +1,144 @@
 :root[data-theme="dark"] {
+  --ink: #edece9;
+  --ink-hover: #ffffff;
+  --surface: #181816;
+  --surface-sunken: #111110;
+  --border: #2b2a27;
+  --border-strong: #3a3935;
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: rgba(255, 255, 255, 0.08);
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 28px rgba(0, 0, 0, 0.55);
+
+  --btn-primary-bg: #edece9;
+  --btn-primary-hover-bg: #ffffff;
+  --btn-primary-fg: #111110;
+
+  --brand: #8e95f2;
+  --brand-hover: #aab0f6;
+  --brand-soft: rgba(142, 149, 242, 0.12);
+  --primary: #edece9 !important;
+  --text-color: #edece9;
+  --text-color1: #c8c6c0;
+  --text-color2: #97958e;
+  --text-color3: #6b6964;
+  --link-color: #edece9;
+  --default: #3a3935;
+  --gray: #222220;
+  --secondary: #97958e;
+  --red: #f07a52;
+  --red-light: rgba(240, 122, 82, 0.12);
+  --yellow: #f2bd4b;
+  --yellow-light: rgba(242, 189, 75, 0.12);
+  --blue: #8e95f2;
+  --blue-light: rgba(142, 149, 242, 0.12);
+  --green: #4cc79a;
+  --green-light: rgba(76, 199, 154, 0.12);
+
+  --divider-color: #242422;
+
+  --filter-color: #97958e;
+  --filter-active-color: #edece9;
+
+  --node-pill-bg: transparent;
+  --node-pill-fg: #97958e;
+  --node-pill-product-bg: rgba(240, 122, 82, 0.14);
+  --node-pill-product-fg: #f5a283;
+  --node-pill-talk-bg: transparent;
+  --node-pill-talk-fg: #97958e;
+  --node-pill-open-bg: rgba(76, 199, 154, 0.14);
+  --node-pill-open-fg: #7fdbb8;
+  --avatar-fallback-bg: #222220;
+
+  --accent: #f07a52;
+  --accent-hover: #f5946f;
+  --accent-soft: rgba(240, 122, 82, 0.14);
+
+  --navbar-logo-bg: #edece9;
+  --navbar-logo-color: #111110;
+  --focus-ring: 0 0 0 3px rgba(142, 149, 242, 0.3);
+
+  --btn-default-text-color: #edece9;
+  --btn-default-background-color: #1e1e1c;
+  --btn-default-border-color: #34332f;
+  --btn-default-active-background-color: #262624;
+  --btn-default-active-border-color: #3a3935;
+  --btn-default-active-text-color: #edece9;
+  --btn-default-hover-background-color: #242422;
+  --btn-default-hover-border-color: #45443f;
+
+  --form-control-background-color: #141413;
+  --form-control-border-color: #34332f;
+  --form-control-focus-border-color: #8e95f2;
+  --form-control-disabled-background-color: #1e1e1c;
+
+  --input-group-background-color: #1e1e1c;
+  --input-group-border-color: #34332f;
+
+  --body-background-color: #111110;
+
+  --navbar-background-color: rgba(24, 24, 22, 0.92);
+  --navbar-text-color: #edece9;
+  --navbar-shadow-color: #2b2a27;
+  --navbar-fixed-shadow-color: #2b2a27;
+  --navbar-brand-text-color: #111110;
+  --navbar-brand-text-strong-color: #111110;
+  --navbar-item-active-text-color: #edece9;
+  --navbar-item-link-active-background-color: rgba(255, 255, 255, 0.08);
+  --navbar-dropdown-show-background-color: rgba(255, 255, 255, 0.06);
+
+  --sub-navbar-background-color: transparent;
+  --sub-navbar-shadow-color: transparent;
+
+  --navbar-topic-title-background-color: #181816;
+
+  --card-box-shadow: none;
+  --card-border-color: #2b2a27;
+  --card-background-color: #181816;
+  --card-title-secondary-color: #97958e;
+
+  --dropdown-menu-background-color: #1e1e1c;
+  --dropdown-menu-border-color: #34332f;
+  --dropdown-menu-box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 28px rgba(0, 0, 0, 0.55);
+  --dropdown-menu-text-color: #edece9;
+  --dropdown-menu-divider-color: #2b2a27;
+
+  --dropdown-item-active-background-color: rgba(255, 255, 255, 0.06);
+  --dropdown-item-active-text-color: #fff;
+
+  --modal-background-color: #1e1e1c;
+  --modal-shadow-color: rgba(0, 0, 0, 0.6);
+
+  --list-group-item-border-color: #242422;
+
+  --table-border-color: #2b2a27;
+
+  --topic-item-border-color: #242422;
+  --topic-item-hover-background-color: #1c1c1a;
+
+  --label-awesome-background-color: rgba(240, 122, 82, 0.08);
+  --label-awesome-link-color: #97958e;
+
+  --opts-text-color: #6b6964;
+  --opts-link-color: #97958e;
+  --opts-link-hover-background-color: rgba(255, 255, 255, 0.06);
+  --opts-active-icon-color: #f07a52;
+
+  --scrollbar-thumb-color: #3a3935;
+  --scrollbar-track-color: transparent;
+
+  --nav-pills-active-background-color: #181816;
+  --nav-pills-active-text-color: #edece9;
+
+  --left-nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --left-nav-hover-color: #edece9;
+  --left-nav-current-bg: #181816;
+  --left-nav-current-color: #edece9;
+}
+
+[data-theme="dark"] {
   --brand: #7b86f0;
   --brand-hover: #9aa3f5;
   --brand-soft: rgba(123, 134, 240, 0.16);
@@ -190,7 +330,7 @@
 
   .move-page-buttons {
     .btn-move-page {
-      background: #171717;
+      background: #1e1e1c;
     }
   }
 
@@ -200,22 +340,24 @@
 
   .pagination {
     .disabled > .page-link {
-      color: #555 !important;
-      border-color: #222;
-      background-color: #222;
+      color: #6b6964 !important;
+      border-color: #2b2a27;
+      background-color: transparent;
     }
   }
 
-  .topics .topic:hover {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
-  }
-
   .product-cover-preview {
-    background: #242424;
-    border-color: rgba(255, 255, 255, 0.12);
+    background: #1e1e1c;
+    border-color: #34332f;
   }
 
   .intent-card:hover {
-    background: #242424;
+    background: #1e1e1c;
+  }
+
+  .social-share-button a img,
+  .product-card-cover-image,
+  .product-hero-cover img {
+    filter: brightness(0.92);
   }
 }

@@ -23,7 +23,12 @@
 
 .page-users {
   .nav-tabs {
-    border-bottom: 0px;
+    margin-bottom: 16px;
+  }
+
+  // 没有任何联系方式时整张卡片是空的
+  .card.userinfo:not(:has(.field)) {
+    display: none;
   }
 
   @media (max-width: 480px) {
@@ -285,11 +290,12 @@ table.node-topics {
       .fullname {
         font-size: 18px;
         color: var(--text-color);
-        font-weight: bold;
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
       .login {
-        font-size: 16px;
-        color: var(--text-color1);
+        font-size: var(--font-md);
+        color: var(--text-color2);
       }
 
       .user-badge {
@@ -300,12 +306,14 @@ table.node-topics {
       }
     }
     .item {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      font-size: var(--font-md);
+      color: var(--text-color1);
       a {
         color: var(--text-color);
       }
       .fa {
-        color: #aaa;
+        color: var(--text-color3);
         margin-right: 6px;
       }
     }
@@ -322,33 +330,45 @@ table.node-topics {
       }
     }
     .follow-info {
-      border-top: 1px solid var(--gray);
+      border-top: 1px solid var(--divider-color);
       text-align: center;
-      margin-top: 15px;
-      padding-top: 15px;
+      margin-top: 16px;
+      padding-top: 16px;
+
+      > div {
+        flex: 1 1 0;
+        max-width: none;
+        min-width: 0;
+        padding: 0;
+      }
+
       a {
         display: block;
         text-decoration: none;
       }
       a.counter {
-        font-size: 32px;
-        line-height: 32px;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
         color: var(--primary);
         &:hover {
-          color: var(--primary);
+          color: var(--brand);
         }
       }
       a.text {
+        font-size: var(--font-xs);
         color: var(--text-color2);
       }
     }
     .buttons {
-      border-top: 1px solid var(--gray);
+      border-top: 1px solid var(--divider-color);
       margin-top: 15px;
       padding-top: 15px;
     }
     .social {
-      font-size: 24px;
+      font-size: 18px;
       a:link,
       a:visited {
         text-decoration: none;
@@ -367,12 +387,11 @@ table.node-topics {
       }
     }
     .tagline {
-      border-top: 1px solid var(--gray);
-      margin-top: 10px;
-      color: var(--text-color2);
-      line-height: 100%;
-      padding: 10px;
-      padding-bottom: 0;
+      border-top: 1px solid var(--divider-color);
+      margin: 16px 0 0;
+      color: var(--text-color1);
+      line-height: 1.6;
+      padding: 12px 0 0;
     }
   }
 
